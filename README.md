@@ -79,6 +79,6 @@ No servers, no accounts, and no hardcoded API keys. Everything runs in your brow
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License](LICENSE).
+This project is open-source and available under the [GNU GPLv3](LICENSE).
 
 ---
