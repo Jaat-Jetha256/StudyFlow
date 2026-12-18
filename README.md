@@ -7,7 +7,7 @@
 
 A lightweight, **zero-backend** study planner built for college and competitive exam students. Upload your syllabus or exam timetable (PDF, photo, or text), generate a realistic daily study routine with protected rest hours, track consistency on a markable confetti calendar, and clear mental clutter whenever exam stress hits.
 
-> 🔗 **Live App:** `https://your-username.github.io/your-repo/`
+> 🔗 **Live App:** `https://jaat-jetha256.github.io/StudyFlow/`
 
 ---
 
