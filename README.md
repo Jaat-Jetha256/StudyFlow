@@ -76,3 +76,9 @@ No servers, no accounts, and no hardcoded API keys. Everything runs in your brow
 - If you add a personal Gemini API key in **AI Hub**, it is stored separately from your study data and never included in exported JSON backups.
 
 ---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
+
+---
