@@ -1,4 +1,4 @@
-# 📚 [App Name] — Student Study Planner, Notes & Calm Companion
+# 📚 StudyFlow — Student Study Planner, Notes & Calm Companion
 
 ![Static App](https://img.shields.io/badge/Architecture-Single--File%20HTML-blue?style=flat-square)
 ![Offline Ready](https://img.shields.io/badge/Offline-Ready%20%284GB%20RAM%20AI%29-emerald?style=flat-square)
@@ -76,7 +76,3 @@ No servers, no accounts, and no hardcoded API keys. Everything runs in your brow
 - If you add a personal Gemini API key in **AI Hub**, it is stored separately from your study data and never included in exported JSON backups.
 
 ---
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
