@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="StudyFlow" />
   <title>StudyFlow — Student Study Planner, Notes & Calm Companion</title>
-  <!-- Crisp Inline SVG Favicon (zero external asset needed) -->
+  <!-- Crisp Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234F46E5'/%3E%3Cpath d='M32 20v26m0-26c-3-2-7-2-10-2s-6 1-8 2v26c2-1 5-2 8-2s7 0 10 2m0-26c3-2 7-2 10-2s6 1 8 2v26c-2-1-5-2-8-2s-7 0-10 2' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,7 +33,7 @@
           }
         }
       }
-    }
+    };
   </script>
   <style>
     :root {
@@ -173,7 +173,7 @@
     html.dark .text-rose-600 {
       color: #FDA4AF !important;
     }
-    /* Dark Mode accent button hover states (prevents bright pastel flashes) */
+    /* Dark Mode accent button hover states */
     html.dark .hover\:bg-indigo-100:hover {
       background-color: rgba(79, 70, 229, 0.30) !important;
     }
@@ -210,9 +210,6 @@
     html.dark ::-webkit-scrollbar-thumb {
       background: #475569;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
     /* Calm mode reduces all CSS transitions & animations */
     body.calm-mode *,
     body.calm-mode *::before,
@@ -229,6 +226,10 @@
       height: 100vh;
       pointer-events: none;
       z-index: 60;
+    }
+    /* Details accordion chevron rotation */
+    details[open] .acc-chevron {
+      transform: rotate(180deg);
     }
   </style>
 </head>
@@ -252,48 +253,45 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-none">StudyFlow</h1>
-          <p class="text-[11px] text-slate-500 hidden sm:block mt-0.5">Planner, Notes & Calm Companion</p>
+          <p class="text-[11px] text-slate-500 hidden lg:block mt-0.5">Planner, Notes &amp; Calm Companion</p>
         </div>
       </div>
 
-      <!-- Desktop Navigation Tabs -->
+      <!-- Desktop Navigation Tabs (6 Views) -->
       <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/60" id="desktop-nav">
-        <button data-view="today" onclick="switchView('today')" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Today</button>
-        <button data-view="calendar" onclick="switchView('calendar')" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Calendar</button>
-        <button data-view="setup" onclick="switchView('setup')" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Setup</button>
-        <button data-view="notes" onclick="switchView('notes')" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">Notes</button>
-        <button data-view="ai" onclick="switchView('ai')" class="desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all">AI Hub</button>
+        <button data-view="today" onclick="switchView('today')" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">Today</button>
+        <button data-view="calendar" onclick="switchView('calendar')" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">Calendar</button>
+        <button data-view="setup" onclick="switchView('setup')" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">Setup</button>
+        <button data-view="notes" onclick="switchView('notes')" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">Notes</button>
+        <button data-view="ai" onclick="switchView('ai')" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">AI Hub</button>
+        <button data-view="tutorial" onclick="switchView('tutorial')" class="desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all">Tutorial</button>
       </nav>
 
       <!-- Right Controls: Dark Mode, Calm Mode Toggle & Overwhelmed Button -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <!-- Sun / Moon Dark Mode Toggle -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5">
         <button id="theme-toggle-btn" onclick="toggleDarkMode()" title="Toggle Light / Dark Mode"
           class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 transition-colors">
-          <!-- Sun Icon (shown in dark mode) -->
           <svg id="icon-sun" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
           </svg>
-          <!-- Moon Icon (shown in light mode) -->
           <svg id="icon-moon" class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
           </svg>
         </button>
 
-        <!-- Calm / Reduced Motion Toggle -->
         <button id="calm-toggle-btn" onclick="toggleCalmMode()" title="Toggle Calm / Reduced Motion Mode"
           class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-600 transition-colors">
           <span id="calm-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
           <span class="hidden sm:inline">Calm Mode</span>
         </button>
 
-        <!-- Always-accessible Overwhelmed Button -->
         <button onclick="openOverwhelmedModal()"
-          class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 text-xs sm:text-sm font-semibold shadow-sm transition-all">
+          class="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200/80 text-xs sm:text-sm font-semibold shadow-sm transition-all">
           <svg class="w-4 h-4 text-teal-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
-          <span>Feeling Overwhelmed?</span>
+          <span class="hidden sm:inline">Feeling Overwhelmed?</span>
+          <span class="sm:hidden">Calm</span>
         </button>
       </div>
     </div>
@@ -306,7 +304,6 @@
     <!-- VIEW 1: TODAY & TASKS DASHBOARD                           -->
     <!-- ========================================================= -->
     <section id="view-today" class="view-section space-y-6">
-      <!-- Top Greeting & Exam Countdown Bar -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">
@@ -319,7 +316,6 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <!-- Missed Days Rebalancer -->
           <button onclick="rebalanceMissedTasks()"
             class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-semibold transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -336,12 +332,9 @@
         </div>
       </div>
 
-      <!-- Main Grid: Tasks (Left 7 cols) + Dual Focus Timer & Stats (Right 5 cols) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
         <!-- Left Column: Today's Tasks -->
         <div class="lg:col-span-7 space-y-4">
-          <!-- Progress Bar Card -->
           <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
             <div class="flex items-center justify-between text-sm mb-2">
               <span class="font-semibold text-slate-700">Today's Progress</span>
@@ -352,7 +345,7 @@
             </div>
           </div>
 
-          <!-- Optional Daily Rest & Recharge Card (Shown when student enables Rest Hours) -->
+          <!-- Optional Daily Rest & Recharge Card -->
           <div id="today-rest-card" class="hidden rounded-2xl border border-sky-200 bg-sky-50 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start gap-3">
               <div class="w-9 h-9 rounded-xl bg-white/80 border border-sky-200 flex items-center justify-center text-lg shrink-0">🌿</div>
@@ -377,14 +370,10 @@
             </div>
           </div>
 
-          <!-- Task List Container -->
-          <div id="today-tasks-list" class="space-y-3">
-            <!-- Populated by JS -->
-          </div>
+          <div id="today-tasks-list" class="space-y-3"></div>
 
-          <!-- Quick Add Task for Today -->
           <form onsubmit="addQuickTodayTask(event)" class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm flex flex-col sm:flex-row gap-2.5">
-            <input type="text" id="quick-task-subject" placeholder="Subject (e.g. Accounts)" required
+            <input type="text" id="quick-task-subject" placeholder="Subject (e.g. Accounting)" required
               class="sm:w-1/3 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
             <input type="text" id="quick-task-topic" placeholder="Add a quick task for today..." required
               class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
@@ -397,7 +386,6 @@
 
         <!-- Right Column: Dual Focus Timer + Quick Stats -->
         <div class="lg:col-span-5 space-y-5">
-          <!-- Dual Focus Timer Card -->
           <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -406,20 +394,17 @@
                 </svg>
                 Focus Timer
               </h3>
-              <!-- Mode Switcher: Stopwatch (Default) vs Countdown -->
               <div class="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
                 <button id="timer-tab-stopwatch" onclick="setTimerMode('stopwatch')" class="px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-sm">Stopwatch</button>
                 <button id="timer-tab-countdown" onclick="setTimerMode('countdown')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900">Countdown</button>
               </div>
             </div>
 
-            <!-- Attached Task Indicator -->
             <div class="mb-4 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between text-xs">
               <span class="text-slate-500 truncate">Focusing on: <strong id="timer-attached-task" class="text-slate-800">General Study</strong></span>
               <button onclick="clearTimerTask()" id="timer-clear-task-btn" class="hidden text-slate-400 hover:text-slate-600 ml-2">Clear</button>
             </div>
 
-            <!-- Countdown Presets (Hidden in Stopwatch Mode) -->
             <div id="countdown-presets" class="hidden flex items-center justify-center gap-2 mb-4">
               <button onclick="setCountdownMinutes(25)" class="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">25m</button>
               <button onclick="setCountdownMinutes(50)" class="px-3 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">50m</button>
@@ -429,13 +414,11 @@
               </div>
             </div>
 
-            <!-- Big Timer Display -->
             <div class="text-center py-5">
               <div id="timer-display" class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 tabular-nums">00:00:00</div>
               <p id="timer-subtext" class="text-xs text-slate-400 mt-1.5">Stopwatch counts upward — zero clock anxiety.</p>
             </div>
 
-            <!-- Timer Controls -->
             <div class="flex items-center justify-center gap-2.5 mt-2">
               <button id="timer-start-btn" onclick="toggleTimer()"
                 class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
@@ -443,12 +426,11 @@
               </button>
               <button onclick="logAndResetTimer()"
                 class="py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-sm font-semibold transition-colors">
-                Log & Reset
+                Log &amp; Reset
               </button>
             </div>
           </div>
 
-          <!-- Compact Stats Card -->
           <div class="grid grid-cols-2 gap-3">
             <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm">
               <p class="text-xs font-medium text-slate-500">Total Focus Logged</p>
@@ -467,7 +449,6 @@
     <!-- VIEW 2: MARKABLE DAYS CALENDAR + CONFETTI                 -->
     <!-- ========================================================= -->
     <section id="view-calendar" class="view-section hidden space-y-5">
-      <!-- Calendar Header -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 mb-1">
@@ -487,7 +468,12 @@
         </div>
       </div>
 
-      <!-- Status Legend -->
+      <!-- Compact 7-Day Quick Strip -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Next 7 Days Snapshot</div>
+        <div id="calendar-7day-strip" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+      </div>
+
       <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-slate-600 px-1">
         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Full Win</span>
         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400"></span> Partial / Showed Up</span>
@@ -496,14 +482,11 @@
         <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full border-2 border-dashed border-slate-400"></span> Missed / Rolled Over</span>
       </div>
 
-      <!-- Calendar Grid -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-3 sm:p-5 shadow-sm">
         <div class="grid grid-cols-7 gap-1.5 sm:gap-2.5 text-center text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
           <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
         </div>
-        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2.5"></div>
       </div>
     </section>
 
@@ -514,7 +497,7 @@
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Syllabus & Timetable Setup</h2>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Syllabus &amp; Timetable Setup</h2>
             <p class="text-sm text-slate-500 mt-0.5">Upload a PDF/image, paste your syllabus or date sheet, or try our 1-click sample exam preset.</p>
           </div>
           <button onclick="loadSampleExamPreset()"
@@ -527,33 +510,37 @@
         <div class="mb-6">
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">1. What do you have right now?</label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="intake-mode-selector">
-            <button type="button" onclick="setIntakeMode('both')" data-mode="both"
-              class="mode-card text-left p-3.5 rounded-xl border-2 transition-all">
+            <button type="button" onclick="setIntakeMode('both')" data-mode="both" class="mode-card text-left p-3.5 rounded-xl border-2 transition-all">
               <div class="font-semibold text-sm text-slate-900">Both Syllabus + Timetable</div>
-              <p class="text-xs text-slate-500 mt-0.5">Maps chapters directly to your exam dates & gap days.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Maps chapters directly to your exam dates &amp; gap days.</p>
             </button>
-            <button type="button" onclick="setIntakeMode('syllabus')" data-mode="syllabus"
-              class="mode-card text-left p-3.5 rounded-xl border-2 transition-all">
+            <button type="button" onclick="setIntakeMode('syllabus')" data-mode="syllabus" class="mode-card text-left p-3.5 rounded-xl border-2 transition-all">
               <div class="font-semibold text-sm text-slate-900">Only Syllabus + Target Date</div>
               <p class="text-xs text-slate-500 mt-0.5">Creates linear Learn → Practice → Revise → Mock phases.</p>
             </button>
-            <button type="button" onclick="setIntakeMode('timetable')" data-mode="timetable"
-              class="mode-card text-left p-3.5 rounded-xl border-2 transition-all">
+            <button type="button" onclick="setIntakeMode('timetable')" data-mode="timetable" class="mode-card text-left p-3.5 rounded-xl border-2 transition-all">
               <div class="font-semibold text-sm text-slate-900">Only Timetable / Date Sheet</div>
               <p class="text-xs text-slate-500 mt-0.5">Builds a Skeleton Routine weighted by exam gaps immediately.</p>
             </button>
           </div>
         </div>
 
+        <!-- Smart Vision Routing Status Pill -->
+        <div class="mb-4 px-3.5 py-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-indigo-800 font-medium">
+            <strong>Smart Vision Routing:</strong> Images &amp; scanned PDFs auto-use your saved Gemini key even when Local AI is preferred for text.
+          </span>
+          <span id="setup-vision-pill" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200">Offline OCR Ready</span>
+        </div>
+
         <!-- Step 2: File Upload or Text Paste -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
-          <!-- File Upload Box -->
           <div class="border-2 border-dashed border-slate-200 rounded-2xl p-5 flex flex-col items-center justify-center text-center bg-slate-50/50">
             <svg class="w-8 h-8 text-indigo-500 mb-2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
             </svg>
             <p class="text-sm font-semibold text-slate-800">Upload Syllabus or Date Sheet</p>
-            <p class="text-xs text-slate-500 mt-0.5 mb-3">Supports PDF (local PDF.js), Photos/Images (PNG, JPG — auto-compressed + OCR/Vision), or TXT</p>
+            <p class="text-xs text-slate-500 mt-0.5 mb-3">Supports PDF (local PDF.js up to 15 MB), Photos (PNG/JPG/WebP — Vision or Offline OCR), or TXT</p>
             <input type="file" id="syllabus-file-input" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,image/*" onchange="handleFileUpload(event)" class="hidden" />
             <div class="flex flex-wrap items-center justify-center gap-2">
               <label for="syllabus-file-input" class="cursor-pointer px-4 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 shadow-sm">
@@ -572,11 +559,10 @@
             <p id="uploaded-file-status" class="text-xs text-emerald-600 font-medium mt-2 hidden"></p>
           </div>
 
-          <!-- Raw Text Paste Box -->
           <div class="flex flex-col">
             <label for="syllabus-text-input" class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Or Paste Raw Syllabus / Timetable Text</label>
             <textarea id="syllabus-text-input" rows="5"
-              placeholder="Example:&#10;Financial Accounting (Exam: 2026-12-28): Partnership Accounts, Depreciation, Bank Reconciliation&#10;Business Law (Exam: 2026-12-31): Indian Contract Act, Sale of Goods Act"
+              placeholder="Example:&#10;Sunday, 03rd Jan 2027 - ACCOUNTING&#10;Tuesday, 05th Jan 2027 - BUSINESS LAWS&#10;Or: Financial Accounting (03/01/2027): Partnership, Depreciation"
               class="flex-1 w-full p-3.5 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 resize-none"></textarea>
           </div>
         </div>
@@ -605,7 +591,6 @@
             </div>
           </div>
 
-          <!-- Optional Daily Rest / Recharge Hours -->
           <div class="pt-3.5 border-t border-slate-200/70 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label class="inline-flex items-center gap-2.5 cursor-pointer">
@@ -640,7 +625,7 @@
 
         <button id="parse-btn" onclick="parseSyllabusInput()"
           class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors flex items-center justify-center gap-2">
-          <span>Extract & Preview Checklist</span>
+          <span>Extract &amp; Preview Checklist</span>
         </button>
       </div>
 
@@ -649,7 +634,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">30-Second Confirmation</span>
-            <h3 class="text-lg font-bold text-slate-900">Review & Edit Before Generating Routine</h3>
+            <h3 class="text-lg font-bold text-slate-900">Review &amp; Edit Before Generating Routine</h3>
             <p class="text-xs text-slate-500">Delete skipped topics, tag weak/high-priority subjects, or add missing chapters.</p>
           </div>
           <button onclick="addEmptySubjectToPlan()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
@@ -657,9 +642,7 @@
           </button>
         </div>
 
-        <div id="parsed-subjects-list" class="space-y-4 mb-6">
-          <!-- Populated by JS -->
-        </div>
+        <div id="parsed-subjects-list" class="space-y-4 mb-6"></div>
 
         <div class="flex flex-wrap items-center justify-end gap-3 pt-4 border-t border-slate-100">
           <button onclick="generateStudyRoutine()"
@@ -669,7 +652,7 @@
         </div>
       </div>
 
-      <!-- Quick Link Banner to Dedicated AI Hub Tab -->
+      <!-- Quick Link Banner to AI Hub -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
@@ -678,7 +661,7 @@
               Checking AI...
             </span>
           </div>
-          <p class="text-xs text-slate-500">Want to paste your own free Gemini API key, load the 4 GB RAM Offline AI, install on mobile, or export backups?</p>
+          <p class="text-xs text-slate-500">Paste your own free Gemini API key, load the 4 GB RAM Offline AI, install on mobile, or export backups.</p>
         </div>
         <button onclick="switchView('ai')"
           class="px-4 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold shrink-0 transition-colors">
@@ -692,7 +675,6 @@
     <!-- ========================================================= -->
     <section id="view-notes" class="view-section hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left Sidebar: Notes List & Search -->
         <div class="lg:col-span-4 space-y-3">
           <div class="bg-white rounded-2xl border border-slate-200/80 p-4 shadow-sm space-y-3">
             <div class="flex items-center justify-between">
@@ -702,13 +684,9 @@
             <input type="text" id="notes-search-input" oninput="renderNotesList()" placeholder="Search notes by subject or topic..."
               class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
           </div>
-
-          <div id="notes-list-container" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
-            <!-- Populated by JS -->
-          </div>
+          <div id="notes-list-container" class="space-y-2 max-h-[60vh] overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- Right Main: Note Editor & AI Generator -->
         <div class="lg:col-span-8">
           <div id="note-editor-card" class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
@@ -721,10 +699,9 @@
               <button onclick="deleteActiveNote()" id="delete-note-btn" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold shrink-0">Delete</button>
             </div>
 
-            <!-- AI Note Extractor Bar -->
             <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-2.5">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-indigo-800">✨ AI Revision Notes Extractor (Summary, Keywords, Flowchart & Exam Traps)</span>
+                <span class="text-xs font-semibold text-indigo-800">✨ AI Revision Notes Extractor (Summary, Keywords, Flowchart &amp; Exam Traps)</span>
                 <button id="ai-notes-btn" onclick="generateAIStudyNotes()"
                   class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors shrink-0">
                   Generate Notes
@@ -734,7 +711,6 @@
                 class="w-full px-3 py-1.5 rounded-lg border border-indigo-200/80 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
             </div>
 
-            <!-- Note Content Editor -->
             <textarea id="note-content-input" rows="14" oninput="saveActiveNote()"
               placeholder="Write your revision notes here, or click 'Generate Notes' above to auto-create structured bullet summaries, flowcharts, and exam traps..."
               class="w-full p-4 rounded-xl border border-slate-200 text-sm leading-relaxed font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/30 resize-y"></textarea>
@@ -749,10 +725,9 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- VIEW 5: AI HUB — OWN API KEY, GUIDE, OFFLINE AI & BACKUP  -->
+    <!-- VIEW 5: AI HUB — OWN API KEY, OFFLINE AI, PWA & BACKUP    -->
     <!-- ========================================================= -->
     <section id="view-ai" class="view-section hidden space-y-6">
-      <!-- AI Hub Header -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -764,24 +739,21 @@
         </div>
       </div>
 
-      <!-- Card 1: Personal Gemini API Key Add-on + Step-by-Step Instructions -->
+      <!-- Card 1: Personal Gemini API Key Add-on -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <h3 class="text-base font-bold text-slate-900">1. Your Own Gemini API Key (Optional Add-on)</h3>
-              <span id="personal-key-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">
-                <span id="personal-key-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
-                <span id="personal-key-status-text">Not Configured</span>
-              </span>
-            </div>
-            <p class="text-xs text-slate-500">
-              All Gemini AI features (syllabus/photo scanning, structured revision notes, and calm thought sorting) run strictly using the key you add below — even from a downloaded <code class="font-mono bg-slate-100 px-1 py-0.5 rounded">index.html</code> file.
-            </p>
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base font-bold text-slate-900">1. Your Own Gemini API Key (Optional Add-on)</h3>
+            <span id="personal-key-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">
+              <span id="personal-key-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+              <span id="personal-key-status-text">Not Configured</span>
+            </span>
           </div>
+          <p class="text-xs text-slate-500">
+            All Gemini AI features run strictly using the key you save below. <strong>Smart Vision Routing:</strong> Images &amp; scanned PDFs auto-use your saved Gemini key even when Local AI is preferred for text.
+          </p>
         </div>
 
-        <!-- Key Input & Controls -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200/70">
           <div class="lg:col-span-7 space-y-1.5">
             <label for="user-api-key-input" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Gemini API Key</label>
@@ -800,9 +772,9 @@
             <label for="user-gemini-model-select" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500">Preferred Gemini Model</label>
             <select id="user-gemini-model-select" onchange="updateGeminiModelFromUI()"
               class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended • Free Tier Friendly)</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra-Fast &amp; Lightweight)</option>
-              <option value="gemini-3-flash-preview">gemini-3-flash-preview (Latest Flash Preview)</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended • Free Tier)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra-Fast)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash (Stable Fallback)</option>
             </select>
           </div>
 
@@ -823,32 +795,16 @@
           </div>
         </div>
 
-        <!-- Step-by-Step Instructions -->
         <div class="rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4 sm:p-5 space-y-3">
           <h4 class="text-sm font-bold text-indigo-800 flex items-center gap-2">
-            <span>📖</span> How to Get Your Free Gemini API Key (Takes ~1 Minute)
+            <span>📖</span> How to Get Your Free Gemini API Key (~1 Minute)
           </h4>
-          <ol class="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal list-inside leading-relaxed">
-            <li>
-              Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-700 underline hover:opacity-80">Google AI Studio (aistudio.google.com/apikey)</a> and sign in with your Google account.
-            </li>
-            <li>
-              Click <strong>"Create API key"</strong> (choose an existing Google Cloud project or let Google create a free default one).
-            </li>
-            <li>
-              Click <strong>Copy</strong> on the generated key (it starts with <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200/70 text-[11px]">AIza...</code>).
-            </li>
-            <li>
-              Paste it into the <strong>Gemini API Key</strong> box above, click <strong>Save Key</strong>, then tap <strong>Test My Key</strong> to verify it turns green.
-            </li>
+          <ol class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-decimal list-inside leading-relaxed">
+            <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="font-semibold text-indigo-700 underline hover:opacity-80">Google AI Studio (aistudio.google.com/apikey)</a> and sign in with Google.</li>
+            <li>Click <strong>"Create API key"</strong> (use an existing project or create a free default one).</li>
+            <li>Click <strong>Copy</strong> on your key (starts with <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200/70 text-[11px]">AIza...</code>).</li>
+            <li>Paste it above, click <strong>Save Key</strong>, then click <strong>Test My Key</strong>.</li>
           </ol>
-          <div class="pt-2 border-t border-indigo-200/50 text-[11px] text-slate-600 leading-relaxed">
-            <strong>How StudyFlow picks an AI engine automatically:</strong>
-            (1) <em>Offline Local AI</em> if loaded &amp; "Prefer Local AI" is checked →
-            (2) <em>Your Personal Gemini API Key</em> (handles text, notes, brain-dumps &amp; photo/PDF vision) →
-            (3) <em>Offline Local AI</em> fallback →
-            (4) <em>Zero-RAM Local Smart Parsers &amp; Templates</em> (works 100% without any API key).
-          </div>
         </div>
       </div>
 
@@ -891,12 +847,11 @@
             <input type="checkbox" id="prefer-local-ai-toggle" onchange="updateLocalAISettingsFromUI()"
               class="w-4 h-4 accent-teal-600 rounded shrink-0" />
             <label for="prefer-local-ai-toggle" class="text-xs font-medium text-slate-700 cursor-pointer">
-              Prefer Local AI over Gemini API Key (100% offline &amp; private for text notes/thoughts)
+              Prefer Local AI over Cloud (Text tasks) — images &amp; scanned PDFs still auto-use your Gemini key if saved
             </label>
           </div>
         </div>
 
-        <!-- Download Progress Bar -->
         <div id="local-ai-progress-wrap" class="hidden space-y-1.5">
           <div class="flex items-center justify-between text-[11px] font-medium text-slate-600">
             <span id="local-ai-progress-label" class="truncate">Preparing download...</span>
@@ -906,22 +861,18 @@
             <div id="local-ai-progress-bar" class="h-full bg-teal-500 rounded-full transition-all duration-200" style="width: 0%"></div>
           </div>
         </div>
-
-        <p class="text-[11px] text-slate-400">
-          Tip for 4 GB RAM phones &amp; laptops: Close extra browser tabs before loading, and tap <strong>Unload (Free RAM)</strong> once done generating notes so your phone never kills the tab. Text-based PDFs are extracted locally via <strong>PDF.js</strong>, and syllabus photos can be read offline via <strong>Tesseract OCR</strong>.
-        </p>
       </div>
 
-      <!-- Card 4: Mobile Phone Install (PWA) -->
+      <!-- Card 3: Mobile Phone Install (PWA) & Backup -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-sm font-bold text-slate-900">Install on Mobile Phone (App Mode)</h3>
+            <h3 class="text-sm font-bold text-slate-900">3. Install on Mobile Phone (App Mode)</h3>
             <span id="pwa-status-hint" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700">Web App Ready</span>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            <strong>Android (Chrome):</strong> Tap <em>Install App</em> below (or Menu ⋮ → <em>Add to Home screen</em>).<br />
-            <strong>iPhone (Safari):</strong> Tap the <em>Share</em> icon → <em>Add to Home Screen</em>.
+            <strong>Android (Chrome):</strong> Tap <em>Install App</em> (or Menu ⋮ → <em>Add to Home screen</em>).<br />
+            <strong>iPhone (Safari):</strong> Tap <em>Share</em> → <em>Add to Home Screen</em>.
           </p>
         </div>
         <button id="pwa-install-btn" onclick="triggerPWAInstall()"
@@ -930,11 +881,10 @@
         </button>
       </div>
 
-      <!-- Card 5: Data Backup & Reset -->
       <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 class="text-sm font-bold text-slate-900">Backup &amp; Data Privacy</h3>
-          <p class="text-xs text-slate-500">All tasks, notes, and thoughts are saved locally in your browser. Your personal API key is excluded from JSON exports for safety.</p>
+          <p class="text-xs text-slate-500">All tasks, notes, and thoughts stay in your browser. Your personal API key is strictly excluded from JSON exports.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="exportDataJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Export JSON</button>
@@ -947,29 +897,168 @@
       </div>
     </section>
 
+    <!-- ========================================================= -->
+    <!-- VIEW 6: FULL INTERACTIVE TUTORIAL TAB                     -->
+    <!-- ========================================================= -->
+    <section id="view-tutorial" class="view-section hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-bold uppercase tracking-wider">Interactive Guide</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5">How to Use StudyFlow — In Any Order</h2>
+        <p class="text-sm text-slate-500 mt-1">There is no "mandatory" starting screen. Jump straight into whichever workflow matches your energy right now — click any card below to launch it immediately.</p>
+      </div>
+
+      <!-- Pick Your Starting Point (6 Clickable Cards) -->
+      <div>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 px-1">Pick Your Starting Point</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <button onclick="switchView('setup')" class="text-left bg-white rounded-2xl border border-slate-200/80 hover:border-indigo-400 p-5 shadow-sm transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">📄</span>
+              <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition-transform">Open Setup →</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">1. Start With a Syllabus or Timetable</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Upload a PDF, photo, or pasted text → edit the 30-second checklist → generate a balanced daily routine with buffer days.</p>
+          </button>
+
+          <button onclick="switchView('today')" class="text-left bg-white rounded-2xl border border-slate-200/80 hover:border-emerald-400 p-5 shadow-sm transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">✅</span>
+              <span class="text-xs font-semibold text-emerald-600 group-hover:translate-x-0.5 transition-transform">Open Today →</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">2. Start Right Now With Today's Tasks</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">No setup needed. Quick-add 2–3 tasks for today, attach one to the anxiety-free Stopwatch, and start studying immediately.</p>
+          </button>
+
+          <button onclick="openOverwhelmedModal()" class="text-left bg-white rounded-2xl border border-slate-200/80 hover:border-teal-400 p-5 shadow-sm transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg">🫧</span>
+              <span class="text-xs font-semibold text-teal-600 group-hover:translate-x-0.5 transition-transform">Open Calm Modal →</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">3. Start Here If You Feel Overwhelmed</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Type or speak everything stressing you out. StudyFlow parks emotional clutter and gives you one tiny 10-minute starter task.</p>
+          </button>
+
+          <button onclick="switchView('notes')" class="text-left bg-white rounded-2xl border border-slate-200/80 hover:border-amber-400 p-5 shadow-sm transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg">📝</span>
+              <span class="text-xs font-semibold text-amber-600 group-hover:translate-x-0.5 transition-transform">Open Notes →</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">4. Start With Study Notes &amp; Revision</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Enter any topic or paste textbook paragraphs to generate structured bullet summaries, keywords, ASCII flowcharts, and exam traps.</p>
+          </button>
+
+          <button onclick="switchView('calendar')" class="text-left bg-white rounded-2xl border border-slate-200/80 hover:border-sky-400 p-5 shadow-sm transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg">🎉</span>
+              <span class="text-xs font-semibold text-sky-600 group-hover:translate-x-0.5 transition-transform">Open Calendar →</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">5. Start Tracking With the Confetti Calendar</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Tap any date to celebrate wins with confetti, inspect that day's tasks/notes/thoughts, or manually mark Full Win, Partial, or Rest.</p>
+          </button>
+
+          <button onclick="switchView('ai')" class="text-left bg-white rounded-2xl border border-slate-200/80 hover:border-indigo-400 p-5 shadow-sm transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">🤖</span>
+              <span class="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition-transform">Open AI Hub →</span>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">6. Set Up AI Your Way</h4>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Choose Zero-AI offline tools, load a 4 GB RAM Offline Local AI model, or paste your own free Gemini API key for Vision scanning.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Mastery Accordions -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 px-1">Deep-Dive Mastery Guides</h3>
+
+        <details open class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <summary class="p-4 sm:p-5 cursor-pointer flex items-center justify-between font-bold text-sm text-slate-900 select-none">
+            <span>1. All 3 Intake Modes + PDF.js vs. Vision vs. Offline OCR</span>
+            <svg class="w-4 h-4 text-slate-400 acc-chevron transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-3 leading-relaxed">
+            <p><strong>Both Syllabus + Timetable:</strong> Maps each subject's chapters directly before its exam date, respecting gap days.</p>
+            <p><strong>Only Syllabus + Target Date:</strong> Creates a linear Learn → Practice → Revise phase schedule up to your target date.</p>
+            <p><strong>Only Timetable / Date Sheet:</strong> Builds a Skeleton Routine (Core Concepts, Practice, Quick Revision) weighted by exam gaps immediately.</p>
+            <p><strong>File Reading Pipeline:</strong> Text-based PDFs are extracted locally via <strong>PDF.js</strong>. Photos &amp; scanned PDFs automatically use <strong>Cloud Gemini Vision</strong> if you saved your own key (even if Local AI is preferred for text), or fall back cleanly to <strong>Tesseract.js Offline OCR</strong> + our universal ordinal date parser (handles <code class="font-mono">03rd Jan 2027</code>, <code class="font-mono">03/01/2027</code>, <code class="font-mono">Jan 3, 2027</code>, and <code class="font-mono">2027-01-03</code>).</p>
+          </div>
+        </details>
+
+        <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <summary class="p-4 sm:p-5 cursor-pointer flex items-center justify-between font-bold text-sm text-slate-900 select-none">
+            <span>2. How the Deterministic Routine Engine &amp; Missed-Day Rebalancer Work</span>
+            <svg class="w-4 h-4 text-slate-400 acc-chevron transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-3 leading-relaxed">
+            <p><strong>Never Hallucinates Dates:</strong> AI only helps read messy text/photos. The actual schedule is built by deterministic math so exam dates and gaps stay 100% exact.</p>
+            <p><strong>Daily Cap &amp; Buffer Days:</strong> Daily tasks are capped based on your daily study hours, and ~15–20% of days are kept open as blue Buffer/Rest days to absorb surprises.</p>
+            <p><strong>"I Missed Days — Rebalance":</strong> If you fall behind, tap Rebalance on Today. All overdue incomplete tasks smoothly shift into upcoming open slots — and never overwrite your Exam Days.</p>
+          </div>
+        </details>
+
+        <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <summary class="p-4 sm:p-5 cursor-pointer flex items-center justify-between font-bold text-sm text-slate-900 select-none">
+            <span>3. Optional Protected Rest Hours &amp; Dual Focus Timer</span>
+            <svg class="w-4 h-4 text-slate-400 acc-chevron transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-3 leading-relaxed">
+            <p><strong>Why Stopwatch is Default:</strong> Counting upward eliminates countdown anxiety while still tracking real focus time. Switch to Countdown (25m / 50m / custom) anytime you want Pomodoro intervals.</p>
+            <p><strong>Protected Rest Hours:</strong> Enable optional daily rest (0.5–4.0 hrs) in Setup. A calm Rest Card appears on Today with a <strong>Set Break Timer</strong> button — completing a rest break marks rest taken without inflating your study focus minutes.</p>
+          </div>
+        </details>
+
+        <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <summary class="p-4 sm:p-5 cursor-pointer flex items-center justify-between font-bold text-sm text-slate-900 select-none">
+            <span>4. Calendar Status Meanings &amp; Calm Mode</span>
+            <svg class="w-4 h-4 text-slate-400 acc-chevron transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-3 leading-relaxed">
+            <p><strong>Green (Full Win):</strong> All tasks completed (or manually marked). <strong>Amber (Partial):</strong> Showed up and finished at least 1 task. <strong>Blue (Rest/Buffer):</strong> Scheduled breather. <strong>Indigo (Exam Day):</strong> Pulled from your timetable. <strong>Dashed Grey (Missed):</strong> Pending rollover — never harsh red.</p>
+            <p><strong>Calm Mode:</strong> Toggle Calm Mode in the top bar whenever you want zero animations and muted confetti bursts.</p>
+          </div>
+        </details>
+
+        <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <summary class="p-4 sm:p-5 cursor-pointer flex items-center justify-between font-bold text-sm text-slate-900 select-none">
+            <span>5. AI Hub, 4 GB RAM Tips, Mobile PWA &amp; Privacy Rules</span>
+            <svg class="w-4 h-4 text-slate-400 acc-chevron transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <div class="px-5 pb-5 text-xs sm:text-sm text-slate-600 space-y-2 border-t border-slate-100 pt-3 leading-relaxed">
+            <p><strong>Strict Privacy:</strong> Zero hardcoded keys, zero servers, zero tracking. Your personal Gemini API key is stored in its own <code class="font-mono">localStorage</code> entry and is <strong>never</strong> included in exported JSON backups.</p>
+            <p><strong>4 GB RAM Devices:</strong> Use <strong>SmolLM2 360M</strong> (~250 MB), close extra tabs while loading, and tap <strong>Unload (Free RAM)</strong> once done generating notes.</p>
+            <p><strong>Mobile Phone Install:</strong> Host over HTTPS (e.g., GitHub Pages) and tap <em>Add to Home Screen</em> so StudyFlow opens like a native app.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
   </main>
 
-  <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1.5 py-1.5 flex justify-around" id="mobile-nav">
-    <button data-view="today" onclick="switchView('today')" class="mobile-nav-btn flex flex-col items-center p-1.5 rounded-xl text-[11px] font-medium">
+  <!-- Mobile Bottom Navigation (6 Views) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5 flex justify-around" id="mobile-nav">
+    <button data-view="today" onclick="switchView('today')" class="mobile-nav-btn flex flex-col items-center p-1 rounded-xl text-[10px] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
       Today
     </button>
-    <button data-view="calendar" onclick="switchView('calendar')" class="mobile-nav-btn flex flex-col items-center p-1.5 rounded-xl text-[11px] font-medium">
+    <button data-view="calendar" onclick="switchView('calendar')" class="mobile-nav-btn flex flex-col items-center p-1 rounded-xl text-[10px] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
       Calendar
     </button>
-    <button data-view="setup" onclick="switchView('setup')" class="mobile-nav-btn flex flex-col items-center p-1.5 rounded-xl text-[11px] font-medium">
+    <button data-view="setup" onclick="switchView('setup')" class="mobile-nav-btn flex flex-col items-center p-1 rounded-xl text-[10px] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
       Setup
     </button>
-    <button data-view="notes" onclick="switchView('notes')" class="mobile-nav-btn flex flex-col items-center p-1.5 rounded-xl text-[11px] font-medium">
+    <button data-view="notes" onclick="switchView('notes')" class="mobile-nav-btn flex flex-col items-center p-1 rounded-xl text-[10px] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
       Notes
     </button>
-    <button data-view="ai" onclick="switchView('ai')" class="mobile-nav-btn flex flex-col items-center p-1.5 rounded-xl text-[11px] font-medium">
+    <button data-view="ai" onclick="switchView('ai')" class="mobile-nav-btn flex flex-col items-center p-1 rounded-xl text-[10px] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" /></svg>
       AI Hub
+    </button>
+    <button data-view="tutorial" onclick="switchView('tutorial')" class="mobile-nav-btn flex flex-col items-center p-1 rounded-xl text-[10px] font-medium">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+      Guide
     </button>
   </nav>
 
@@ -988,7 +1077,6 @@
       </button>
     </div>
 
-    <!-- Manual Status Override Buttons -->
     <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-100">
       <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Mark Day Status (Manual Override)</p>
       <div class="grid grid-cols-4 gap-1.5">
@@ -999,17 +1087,13 @@
       </div>
     </div>
 
-    <!-- Drawer Tabs: Tasks | Notes | Thoughts -->
     <div class="flex border-b border-slate-100 px-5 pt-2 gap-4 text-sm font-semibold">
       <button onclick="switchDrawerTab('tasks')" id="dtab-tasks" class="pb-2.5 border-b-2 border-indigo-600 text-indigo-600">Tasks</button>
       <button onclick="switchDrawerTab('notes')" id="dtab-notes" class="pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800">Notes</button>
       <button onclick="switchDrawerTab('thoughts')" id="dtab-thoughts" class="pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800">Thoughts</button>
     </div>
 
-    <!-- Drawer Tab Content -->
-    <div id="drawer-content" class="flex-1 overflow-y-auto p-5 space-y-3">
-      <!-- Populated by JS -->
-    </div>
+    <div id="drawer-content" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
   </aside>
 
   <!-- ========================================================= -->
@@ -1017,7 +1101,6 @@
   <!-- ========================================================= -->
   <div id="overwhelmed-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-teal-100">
-      <!-- Modal Header -->
       <div class="p-5 sm:p-6 bg-gradient-to-r from-teal-50 to-indigo-50/50 border-b border-teal-100 flex items-start justify-between gap-3">
         <div>
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 bg-white/80 px-2.5 py-0.5 rounded-full border border-teal-200/60 mb-1.5">
@@ -1031,13 +1114,11 @@
         </button>
       </div>
 
-      <!-- Modal Body -->
       <div class="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
-        <!-- Input Box + Voice Mic -->
         <div class="space-y-2.5">
           <div class="relative">
             <textarea id="thought-dump-input" rows="4"
-              placeholder="e.g. I have 3 exams next week, I haven't finished Accounts Partnership chapter, and I feel like I'm forgetting everything..."
+              placeholder="e.g. I have 3 exams next week, I haven't finished Accounting Partnership chapter, and I feel like I'm forgetting everything..."
               class="w-full p-3.5 pr-12 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500/30 focus:border-teal-500 resize-none"></textarea>
             <button id="voice-mic-btn" onclick="toggleVoiceDump()" title="Speak your thoughts"
               class="absolute bottom-3 right-3 p-2 rounded-xl bg-slate-100 hover:bg-teal-100 text-slate-600 hover:text-teal-700 transition-colors">
@@ -1048,24 +1129,17 @@
           </div>
           <button id="sort-thoughts-btn" onclick="processThoughtDump()"
             class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm transition-colors">
-            Sort & Calm My Mind
+            Sort &amp; Calm My Mind
           </button>
         </div>
 
-        <!-- Sorted Result Output -->
-        <div id="thought-result-box" class="hidden space-y-3 p-4 rounded-2xl bg-teal-50/50 border border-teal-100">
-          <!-- Populated by JS -->
-        </div>
+        <div id="thought-result-box" class="hidden space-y-3 p-4 rounded-2xl bg-teal-50/50 border border-teal-100"></div>
 
-        <!-- Past Dumps List -->
         <div>
           <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Recent Private Dumps</h4>
-          <div id="past-thoughts-list" class="space-y-2">
-            <!-- Populated by JS -->
-          </div>
+          <div id="past-thoughts-list" class="space-y-2"></div>
         </div>
 
-        <!-- Supportive Non-Medical Footer -->
         <p class="text-[11px] text-slate-400 leading-relaxed pt-2 border-t border-slate-100">
           Note: StudyFlow helps organize academic overwhelm, not medical care. If you're experiencing severe distress, please reach out to a trusted friend, family member, mentor, or a local mental health helpline.
         </p>
@@ -1074,12 +1148,12 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- RESET CONFIRMATION MODAL (No window.confirm)              -->
+  <!-- RESET CONFIRMATION MODAL                                  -->
   <!-- ========================================================= -->
   <div id="reset-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
       <h3 class="text-lg font-bold text-slate-900">Reset all StudyFlow data?</h3>
-      <p class="text-sm text-slate-500">This will clear your tasks, calendar marks, notes, and private thought dumps from this browser.</p>
+      <p class="text-sm text-slate-500">This will clear your tasks, calendar marks, notes, and private thought dumps from this browser. Your personal API key is kept separately.</p>
       <div class="flex justify-end gap-2">
         <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Cancel</button>
         <button onclick="confirmResetAll()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Yes, Reset</button>
@@ -1095,7 +1169,7 @@
     // 1. STATE, DATE HELPERS & PERSISTENCE
     // ===========================================================
     const STORAGE_KEY = 'studyflow_state_v1';
-    const USER_API_KEY_STORAGE = 'studyflow_user_gemini_key_v1'; // Stored separately so JSON backups never leak keys
+    const USER_API_KEY_STORAGE = 'studyflow_user_gemini_key_v1';
 
     function formatDateYYYYMMDD(d) {
       const y = d.getFullYear();
@@ -1161,12 +1235,10 @@
           preferLocalAI: false,
           geminiModel: 'gemini-2.5-flash'
         },
-        parsedPlan: {
-          subjects: []
-        },
+        parsedPlan: { subjects: [] },
         tasks: [],
-        dayOverrides: {}, // { 'YYYY-MM-DD': 'win' | 'partial' | 'rest' }
-        restTaken: {}, // { 'YYYY-MM-DD': true }
+        dayOverrides: {},
+        restTaken: {},
         notes: [],
         thoughts: [],
         totalFocusMinutes: 0
@@ -1179,8 +1251,8 @@
     let selectedDrawerDate = null;
     let activeDrawerTab = 'tasks';
     let activeNoteId = null;
-    let uploadedFileData = null; // { name, mimeType, base64, dataUrl, text, isImage, isPdfTextExtracted, ocrDone }
-    let lastThoughtStarter = null; // Holds latest 10-min calm starter safely without inline onclick escaping issues
+    let uploadedFileData = null;
+    let lastThoughtStarter = null;
 
     function loadState() {
       try {
@@ -1202,7 +1274,7 @@
           };
         }
       } catch (err) {
-        console.warn('Could not load saved state, using defaults:', err);
+        console.warn('Could not load saved state:', err);
         state = defaultState();
       }
     }
@@ -1211,12 +1283,12 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (err) {
-        console.warn('Could not save state to localStorage:', err);
+        console.warn('Could not save state:', err);
       }
     }
 
     // ===========================================================
-    // 2. THEME (DARK MODE), CALM MODE, NAVIGATION, TOASTS & PWA
+    // 2. THEME, CALM MODE, NAVIGATION, TOASTS & PWA
     // ===========================================================
     function applyThemeUI() {
       const isDark = state.settings.theme === 'dark';
@@ -1241,11 +1313,7 @@
       document.body.classList.toggle('calm-mode', calm);
       const dot = document.getElementById('calm-dot');
       const btn = document.getElementById('calm-toggle-btn');
-      if (dot) {
-        dot.className = calm
-          ? 'w-2 h-2 rounded-full bg-teal-500'
-          : 'w-2 h-2 rounded-full bg-slate-300';
-      }
+      if (dot) dot.className = calm ? 'w-2 h-2 rounded-full bg-teal-500' : 'w-2 h-2 rounded-full bg-slate-300';
       if (btn) {
         btn.className = calm
           ? 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-teal-300 bg-teal-50 text-xs font-semibold text-teal-800 transition-colors'
@@ -1257,15 +1325,11 @@
       state.settings.calmMode = !state.settings.calmMode;
       saveState();
       applyCalmModeUI();
-      showToast(
-        state.settings.calmMode
-          ? 'Calm Mode ON — motion & confetti muted'
-          : 'Calm Mode OFF — celebratory animations restored'
-      );
+      showToast(state.settings.calmMode ? 'Calm Mode ON — motion & confetti muted' : 'Calm Mode OFF — animations restored');
     }
 
     function switchView(viewName) {
-      const validViews = ['today', 'calendar', 'setup', 'notes', 'ai'];
+      const validViews = ['today', 'calendar', 'setup', 'notes', 'ai', 'tutorial'];
       activeView = validViews.includes(viewName) ? viewName : 'today';
 
       document.querySelectorAll('.view-section').forEach(sec => {
@@ -1275,15 +1339,15 @@
       document.querySelectorAll('.desktop-nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.view === activeView;
         btn.className = isCurrent
-          ? 'desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm'
-          : 'desktop-nav-btn px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+          ? 'desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm'
+          : 'desktop-nav-btn px-3 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
       });
 
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         const isCurrent = btn.dataset.view === activeView;
         btn.className = isCurrent
-          ? 'mobile-nav-btn flex flex-col items-center p-1.5 rounded-xl text-[11px] font-semibold text-indigo-600 bg-indigo-50'
-          : 'mobile-nav-btn flex flex-col items-center p-1.5 rounded-xl text-[11px] font-medium text-slate-500';
+          ? 'mobile-nav-btn flex flex-col items-center p-1 rounded-xl text-[10px] font-semibold text-indigo-600 bg-indigo-50'
+          : 'mobile-nav-btn flex flex-col items-center p-1 rounded-xl text-[10px] font-medium text-slate-500';
       });
 
       if (activeView === 'today') renderTodayView();
@@ -1296,7 +1360,6 @@
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       if (!container) return;
-
       const styles = {
         success: 'bg-emerald-600 text-white',
         warn: 'bg-amber-500 text-white',
@@ -1307,11 +1370,7 @@
       toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-200 opacity-0 translate-y-2 ${styles[type] || styles.info}`;
       toast.textContent = String(message || '');
       container.appendChild(toast);
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('opacity-0', 'translate-y-2');
-      });
-
+      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 220);
@@ -1323,9 +1382,7 @@
       if (!pill) return;
       const mem = navigator.deviceMemory;
       if (typeof mem === 'number' && mem > 0) {
-        pill.textContent = mem <= 4
-          ? `~${mem} GB RAM • SmolLM2 Recommended`
-          : `~${mem} GB+ RAM Detected`;
+        pill.textContent = mem <= 4 ? `~${mem} GB RAM • SmolLM2 Recommended` : `~${mem} GB+ RAM Detected`;
         pill.classList.remove('hidden');
       }
     }
@@ -1334,22 +1391,16 @@
     function initMobilePWAHelpers() {
       const installBtn = document.getElementById('pwa-install-btn');
       const statusHint = document.getElementById('pwa-status-hint');
-
-      const isStandalone =
-        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-        window.navigator.standalone === true;
-
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
       if (isStandalone && statusHint) {
         statusHint.textContent = 'Running in App Mode ✓';
         statusHint.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700';
       }
-
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
         if (installBtn) installBtn.classList.remove('hidden');
       });
-
       window.addEventListener('appinstalled', () => {
         deferredInstallPrompt = null;
         if (installBtn) installBtn.classList.add('hidden');
@@ -1379,7 +1430,7 @@
     }
 
     // ===========================================================
-    // 3. LOCALIZED CONFETTI ENGINE (Respects Calm Mode + Cooldown)
+    // 3. LOCALIZED CONFETTI ENGINE (1s Cooldown + Calm Mode)
     // ===========================================================
     let confettiParticles = [];
     let confettiFrameId = null;
@@ -1409,7 +1460,7 @@
     function launchConfettiAt(x, y, count = 24) {
       if (state.settings.calmMode) return;
       const now = Date.now();
-      if (now - lastConfettiTimestamp < 320) return; // Rapid-tap throttle
+      if (now - lastConfettiTimestamp < 1000) return; // 1s rapid-tap cooldown
       lastConfettiTimestamp = now;
 
       const canvas = document.getElementById('confetti-canvas');
@@ -1418,14 +1469,13 @@
       if (!ctx) return;
 
       const palette = ['#4F46E5', '#10B981', '#F59E0B', '#0EA5E9', '#EC4899', '#14B8A6'];
-      const pieceCount = Math.min(45, Math.max(10, Number(count) || 24));
+      const pieceCount = Math.min(40, Math.max(12, Number(count) || 24));
 
       for (let i = 0; i < pieceCount; i++) {
         const angle = (Math.PI * 2 * i) / pieceCount + (Math.random() - 0.5) * 0.45;
         const speed = 2.2 + Math.random() * 4.4;
         confettiParticles.push({
-          x,
-          y,
+          x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 2.2,
           size: 4 + Math.random() * 4,
@@ -1441,15 +1491,13 @@
         const animate = () => {
           ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
           confettiParticles = confettiParticles.filter(p => p.alpha > 0.02);
-
           for (const p of confettiParticles) {
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.14; // Gentle gravity
+            p.vy += 0.14;
             p.vx *= 0.985;
             p.rotation += p.vRot;
             p.alpha -= p.decay;
-
             ctx.save();
             ctx.globalAlpha = Math.max(0, p.alpha);
             ctx.translate(p.x, p.y);
@@ -1458,7 +1506,6 @@
             ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
             ctx.restore();
           }
-
           if (confettiParticles.length > 0) {
             confettiFrameId = requestAnimationFrame(animate);
           } else {
@@ -1471,7 +1518,7 @@
     }
 
     // ===========================================================
-    // 4. HYBRID AI CLIENT (User-Supplied Gemini Key + Local In-Browser AI + Offline Fallback)
+    // 4. HYBRID AI CLIENT (User-Key-Only Gemini + Smart Vision Routing + Local AI)
     // ===========================================================
     let localAIPipeline = null;
     let localAILoadedModelId = null;
@@ -1489,13 +1536,14 @@
     function refreshActiveAIEngineBanner() {
       const quickPill = document.getElementById('setup-ai-quick-pill');
       const hubPill = document.getElementById('ai-hub-active-engine');
+      const visionPill = document.getElementById('setup-vision-pill');
       const userKey = getUserApiKey();
 
       let text = 'Offline Smart Fallback';
       let cls = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600';
 
       if (state.settings.preferLocalAI && localAIPipeline) {
-        text = 'Active: Offline Local AI';
+        text = userKey ? 'Text: Local AI • Images: Gemini Vision' : 'Active: Offline Local AI';
         cls = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800';
       } else if (userKey) {
         text = 'Active: Your Gemini API Key';
@@ -1505,13 +1553,16 @@
         cls = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-800';
       }
 
-      if (quickPill) {
-        quickPill.textContent = text;
-        quickPill.className = cls;
-      }
-      if (hubPill) {
-        hubPill.textContent = text;
-        hubPill.className = cls;
+      if (quickPill) { quickPill.textContent = text; quickPill.className = cls; }
+      if (hubPill) { hubPill.textContent = text; hubPill.className = cls; }
+      if (visionPill) {
+        if (userKey) {
+          visionPill.textContent = 'Gemini Vision Auto-Active ✓';
+          visionPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        } else {
+          visionPill.textContent = 'Offline OCR Ready';
+          visionPill.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white text-slate-600 border border-slate-200';
+        }
       }
     }
 
@@ -1524,15 +1575,9 @@
       const removeBtn = document.getElementById('remove-user-key-btn');
 
       const savedKey = getUserApiKey();
-      if (input && document.activeElement !== input) {
-        input.value = savedKey;
-      }
-      if (modelSel && state.settings.geminiModel) {
-        modelSel.value = state.settings.geminiModel;
-      }
-      if (removeBtn) {
-        removeBtn.classList.toggle('hidden', !savedKey);
-      }
+      if (input && document.activeElement !== input) input.value = savedKey;
+      if (modelSel && state.settings.geminiModel) modelSel.value = state.settings.geminiModel;
+      if (removeBtn) removeBtn.classList.toggle('hidden', !savedKey);
 
       if (badge && dot && statusText) {
         if (verifiedStatus === 'valid') {
@@ -1596,9 +1641,7 @@
     }
 
     function removeUserApiKey() {
-      try {
-        localStorage.removeItem(USER_API_KEY_STORAGE);
-      } catch (e) {}
+      try { localStorage.removeItem(USER_API_KEY_STORAGE); } catch (e) {}
       const input = document.getElementById('user-api-key-input');
       if (input) input.value = '';
       updatePersonalKeyUI();
@@ -1612,31 +1655,22 @@
         showToast('Enter and save a Gemini API key first to test it.', 'warn');
         return;
       }
-      // Save automatically if user pasted a new key and clicked Test directly
       if (keyToTest !== getUserApiKey()) {
         try { localStorage.setItem(USER_API_KEY_STORAGE, keyToTest); } catch (e) {}
       }
-
       const btn = document.getElementById('test-user-key-btn');
       const oldText = btn ? btn.textContent : '';
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Testing...';
-      }
-
+      if (btn) { btn.disabled = true; btn.textContent = 'Testing...'; }
       try {
         await callGeminiDirect(keyToTest, { prompt: 'Reply with only the word OK.' });
         updatePersonalKeyUI('valid');
-        showToast('Your personal Gemini API key works! Live AI & photo scanning are ready.', 'success');
+        showToast('Your personal Gemini API key works! Vision & AI notes are ready.', 'success');
       } catch (err) {
         updatePersonalKeyUI('invalid');
         const reason = err?.message ? ` (${err.message.slice(0, 90)})` : '';
         showToast(`API key test failed${reason}`, 'error');
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = oldText;
-        }
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
       }
     }
 
@@ -1684,16 +1718,10 @@
 
       if (loadBtn) {
         loadBtn.disabled = status === 'loading';
-        loadBtn.textContent = status === 'loading'
-          ? 'Loading...'
-          : (status === 'ready' ? 'Reload Model' : 'Download & Load Local AI');
+        loadBtn.textContent = status === 'loading' ? 'Loading...' : (status === 'ready' ? 'Reload Model' : 'Download & Load Local AI');
       }
-      if (unloadBtn) {
-        unloadBtn.classList.toggle('hidden', status !== 'ready');
-      }
-      if (progWrap) {
-        progWrap.classList.toggle('hidden', status !== 'loading');
-      }
+      if (unloadBtn) unloadBtn.classList.toggle('hidden', status !== 'ready');
+      if (progWrap) progWrap.classList.toggle('hidden', status !== 'loading');
       if (status === 'loading' && progLabel && progPct && progBar) {
         if (detailText) progLabel.textContent = detailText;
         if (typeof pct === 'number' && !Number.isNaN(pct)) {
@@ -1716,20 +1744,15 @@
 
     async function loadLocalAIModel() {
       if (localAILoading) return;
-
       if (window.location.protocol === 'file:') {
-        showToast('Local browser AI needs HTTPS or localhost (browsers block WASM cache on file://). Open over HTTPS or use your Gemini API key!', 'warn');
+        showToast('Local browser AI needs HTTPS or localhost. Open over HTTPS or use your Gemini API key!', 'warn');
         updateLocalAIUI('error', 'Needs HTTPS / Localhost');
         return;
       }
 
       updateLocalAISettingsFromUI();
       const modelId = state.settings.localModelId || 'HuggingFaceTB/SmolLM2-360M-Instruct';
-
-      // Free previous model first to keep memory safe on 4 GB RAM devices
-      if (localAIPipeline) {
-        await unloadLocalAIModel(true);
-      }
+      if (localAIPipeline) await unloadLocalAIModel(true);
 
       localAILoading = true;
       localAIFileProgress = {};
@@ -1739,7 +1762,6 @@
         const transformers = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.2');
         transformers.env.allowLocalModels = false;
         transformers.env.useBrowserCache = true;
-
         updateLocalAIUI('loading', `Fetching ${modelId.split('/').pop()} (4-bit)...`, 8);
 
         localAIPipeline = await transformers.pipeline('text-generation', modelId, {
@@ -1748,9 +1770,7 @@
           progress_callback: (info) => {
             if (!info) return;
             if (info.status === 'progress' && info.file) {
-              const filePct = typeof info.progress === 'number'
-                ? info.progress
-                : (info.total ? (info.loaded / info.total) * 100 : 0);
+              const filePct = typeof info.progress === 'number' ? info.progress : (info.total ? (info.loaded / info.total) * 100 : 0);
               localAIFileProgress[info.file] = filePct;
               const vals = Object.values(localAIFileProgress);
               const avgPct = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : filePct;
@@ -1763,7 +1783,7 @@
 
         localAILoadedModelId = modelId;
         updateLocalAIUI('ready');
-        showToast('Offline Local AI loaded & cached! Works even without internet.', 'success');
+        showToast('Offline Local AI loaded & cached!', 'success');
       } catch (err) {
         console.error('Local AI load failed:', err);
         localAIPipeline = null;
@@ -1777,12 +1797,8 @@
 
     async function unloadLocalAIModel(silent = false) {
       try {
-        if (localAIPipeline && typeof localAIPipeline.dispose === 'function') {
-          await localAIPipeline.dispose();
-        }
-      } catch (err) {
-        console.warn('Error disposing local pipeline:', err);
-      }
+        if (localAIPipeline && typeof localAIPipeline.dispose === 'function') await localAIPipeline.dispose();
+      } catch (err) {}
       localAIPipeline = null;
       localAILoadedModelId = null;
       updateLocalAIUI('idle');
@@ -1791,10 +1807,7 @@
 
     function extractJSONFromLocalText(rawText) {
       if (!rawText || typeof rawText !== 'string') return null;
-      const cleaned = rawText
-        .replace(/```json\s*/gi, '')
-        .replace(/```\s*/g, '')
-        .trim();
+      const cleaned = rawText.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
       const firstBrace = cleaned.indexOf('{');
       const lastBrace = cleaned.lastIndexOf('}');
       if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) return null;
@@ -1807,20 +1820,16 @@
 
     async function runLocalAIInference({ prompt, systemInstruction = '', responseSchema = null }) {
       if (!localAIPipeline) throw new Error('LOCAL_AI_NOT_LOADED');
-
-      const sysMsg = systemInstruction || 'You are a concise, practical student study assistant. Keep answers short, structured, and clear.';
+      const sysMsg = systemInstruction || 'You are a concise, practical student study assistant.';
       let userMsg = prompt;
       if (responseSchema) {
         const schemaKeys = Object.keys(responseSchema.properties || {}).join(', ');
-        userMsg = `${prompt}\n\nRespond ONLY with valid JSON containing these keys: ${schemaKeys}. Do not include markdown or extra text.`;
+        userMsg = `${prompt}\n\nRespond ONLY with valid JSON containing these keys: ${schemaKeys}. No markdown.`;
       }
-
-      const messages = [
+      const output = await localAIPipeline([
         { role: 'system', content: sysMsg },
         { role: 'user', content: userMsg }
-      ];
-
-      const output = await localAIPipeline(messages, {
+      ], {
         max_new_tokens: responseSchema ? 260 : 320,
         temperature: 0.35,
         do_sample: true,
@@ -1835,7 +1844,6 @@
       } else if (typeof generated === 'string') {
         replyText = generated;
       }
-
       replyText = replyText.trim();
       if (!replyText) throw new Error('LOCAL_AI_EMPTY');
 
@@ -1849,7 +1857,7 @@
 
     async function callGeminiDirect(key, { prompt, systemInstruction = '', responseSchema = null, inlineData = null }) {
       const preferred = state.settings.geminiModel || 'gemini-2.5-flash';
-      const fallbackOrder = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview'];
+      const fallbackOrder = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
       const modelsToTry = [preferred, ...fallbackOrder.filter(m => m !== preferred)];
 
       const parts = [{ text: prompt }];
@@ -1860,41 +1868,33 @@
         contents: [{ role: 'user', parts }],
         generationConfig: { temperature: 0.4 }
       };
-      if (systemInstruction) {
-        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
-      }
+      if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
       if (responseSchema) {
         payload.generationConfig.responseMimeType = 'application/json';
         payload.generationConfig.responseSchema = responseSchema;
       }
 
       let lastErrMsg = 'Gemini request failed';
-
       for (const modelName of modelsToTry) {
         const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(key)}`;
         let delay = 1000;
-
         for (let attempt = 0; attempt < 3; attempt++) {
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
-
           if (res.ok) {
             const json = await res.json();
             const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
             if (!text) throw new Error('Empty response from Gemini');
             if (!responseSchema) return text;
-            try {
-              return JSON.parse(text);
-            } catch (parseErr) {
+            try { return JSON.parse(text); } catch (e) {
               const extracted = extractJSONFromLocalText(text);
               if (extracted) return extracted;
-              throw parseErr;
+              throw e;
             }
           }
-
           let errMsg = `HTTP ${res.status}`;
           try {
             const errJson = await res.json();
@@ -1902,33 +1902,27 @@
           } catch (e) {}
           lastErrMsg = errMsg;
 
-          // Retry transient rate limits or server overload with exponential backoff
           if (res.status === 429 || res.status >= 500) {
-            if (attempt < 2) {
-              await new Promise(r => setTimeout(r, delay));
-              delay *= 2;
-              continue;
-            }
+            if (attempt < 2) { await new Promise(r => setTimeout(r, delay)); delay *= 2; continue; }
             break;
           }
-
-          // Model unavailable/deprecated -> try the next fallback model
-          if (res.status === 404) {
-            break;
-          }
-
-          // Auth / invalid key / bad request -> fail immediately with clear message
+          if (res.status === 404) break;
           throw new Error(errMsg);
         }
       }
-
       throw new Error(lastErrMsg);
     }
 
     async function callGeminiAPI({ prompt, systemInstruction = '', responseSchema = null, inlineData = null }) {
       const userKey = getUserApiKey();
 
-      // Tier 1: Prefer Offline Local AI when explicitly enabled & loaded (text-only tasks)
+      // SMART VISION ROUTING: If inlineData (image or scanned PDF) is present and user has a Gemini key,
+      // ALWAYS route to Cloud Gemini Vision even if "Prefer Local AI" is checked (local models are text-only).
+      if (inlineData && userKey) {
+        return await callGeminiDirect(userKey, { prompt, systemInstruction, responseSchema, inlineData });
+      }
+
+      // Text Tier 1: Prefer Offline Local AI when explicitly enabled & loaded
       if (state.settings.preferLocalAI && localAIPipeline && !inlineData) {
         try {
           return await runLocalAIInference({ prompt, systemInstruction, responseSchema });
@@ -1937,7 +1931,7 @@
         }
       }
 
-      // Tier 2: User-supplied Gemini API Key (supports text, notes, thoughts & PDF/image vision)
+      // Text Tier 2: User-supplied Gemini API Key
       if (userKey) {
         try {
           return await callGeminiDirect(userKey, { prompt, systemInstruction, responseSchema, inlineData });
@@ -1950,12 +1944,11 @@
         }
       }
 
-      // Tier 3: Offline Local AI (when loaded and no personal API key is set)
+      // Text Tier 3: Offline Local AI (when loaded and no personal API key is set)
       if (localAIPipeline && !inlineData) {
         return await runLocalAIInference({ prompt, systemInstruction, responseSchema });
       }
 
-      // Tier 4: Caller handles instant zero-RAM offline fallback
       throw new Error('NO_AI_CONFIGURED');
     }
 
@@ -1979,7 +1972,6 @@
       if (dateLabel) dateLabel.textContent = formatReadableDate(today);
       if (countdownBadge) countdownBadge.textContent = getCountdownText();
 
-      // Missed tasks count badge (uncompleted tasks strictly before today)
       const missedCount = state.tasks.filter(t => !t.completed && t.date < today).length;
       const missedBadge = document.getElementById('missed-count-badge');
       if (missedBadge) {
@@ -1987,10 +1979,8 @@
         missedBadge.classList.toggle('hidden', missedCount === 0);
       }
 
-      // Optional Daily Rest Hours card
       renderTodayRestCard(today);
 
-      // Today's tasks & progress bar
       const todayTasks = state.tasks.filter(t => t.date === today);
       const completedToday = todayTasks.filter(t => t.completed).length;
       const pct = todayTasks.length ? Math.round((completedToday / todayTasks.length) * 100) : 0;
@@ -2021,7 +2011,6 @@
         }
       }
 
-      // Compact Stats
       const statMins = document.getElementById('stat-focus-mins');
       const statDone = document.getElementById('stat-tasks-done');
       if (statMins) statMins.textContent = `${state.totalFocusMinutes || 0} min`;
@@ -2093,7 +2082,6 @@
             class="mt-0.5 w-5 h-5 rounded-lg border-2 flex items-center justify-center shrink-0 transition-colors ${t.completed ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 hover:border-indigo-500'}">
             ${t.completed ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>' : ''}
           </button>
-
           <div class="flex-1 min-w-0">
             <div class="flex flex-wrap items-center gap-1.5 mb-1">
               <span class="text-[11px] font-bold text-slate-600">${escapeHtml(t.subject)}</span>
@@ -2103,18 +2091,14 @@
             </div>
             <p class="text-sm font-semibold ${t.completed ? 'line-through text-slate-400' : 'text-slate-900'} break-words">${escapeHtml(t.topic)}</p>
           </div>
-
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="attachTaskToTimer('${t.id}')" title="Focus timer on this task"
-              class="p-1.5 rounded-lg hover:bg-indigo-50 text-slate-400 hover:text-indigo-600 transition-colors">
+            <button onclick="attachTaskToTimer('${t.id}')" title="Focus timer on this task" class="p-1.5 rounded-lg hover:bg-indigo-50 text-slate-400 hover:text-indigo-600 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
             </button>
-            <button onclick="openNotesForTask('${t.id}')" title="Open study notes for this topic"
-              class="p-1.5 rounded-lg hover:bg-indigo-50 text-slate-400 hover:text-indigo-600 transition-colors">
+            <button onclick="openNotesForTask('${t.id}')" title="Open study notes" class="p-1.5 rounded-lg hover:bg-indigo-50 text-slate-400 hover:text-indigo-600 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
             </button>
-            <button onclick="deleteTask('${t.id}')" title="Delete task"
-              class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors">
+            <button onclick="deleteTask('${t.id}')" title="Delete task" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition-colors">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
           </div>
@@ -2127,12 +2111,10 @@
       if (!task) return;
       task.completed = !task.completed;
       saveState();
-
       if (task.completed) {
         const { x, y } = getEventCoords(evt);
         launchConfettiAt(x, y, 24);
       }
-
       renderTodayView();
       if (activeView === 'calendar') renderCalendar();
       if (selectedDrawerDate) renderDrawerContent();
@@ -2154,16 +2136,9 @@
       const subject = (subjEl?.value || '').trim();
       const topic = (topicEl?.value || '').trim();
       if (!subject || !topic) return;
-
       state.tasks.push({
-        id: uid(),
-        date: getTodayStr(),
-        subject,
-        topic,
-        type: 'learn',
-        minutes: 45,
-        priority: 'normal',
-        completed: false
+        id: uid(), date: getTodayStr(), subject, topic,
+        type: 'learn', minutes: 45, priority: 'normal', completed: false
       });
       if (subjEl) subjEl.value = '';
       if (topicEl) topicEl.value = '';
@@ -2179,10 +2154,7 @@
         showToast('No missed tasks to rebalance — you are right on track!', 'success');
         return;
       }
-
-      const target = state.settings.targetDate && state.settings.targetDate >= today
-        ? state.settings.targetDate
-        : addDays(today, 14);
+      const target = state.settings.targetDate && state.settings.targetDate >= today ? state.settings.targetDate : addDays(today, 14);
       const totalDays = Math.max(1, daysBetween(today, target));
       const dailyCap = Math.max(3, Math.min(6, Math.round(state.settings.dailyHours || 4)));
       const examMap = getExamDatesMap();
@@ -2208,15 +2180,14 @@
         task.date = placed || today;
         moved++;
       }
-
       saveState();
       renderTodayView();
       if (activeView === 'calendar') renderCalendar();
-      showToast(`Rebalanced ${moved} missed task(s) cleanly into upcoming slots — zero guilt!`, 'success');
+      showToast(`Rebalanced ${moved} missed task(s) cleanly into upcoming slots!`, 'success');
     }
 
     // ===========================================================
-    // 6. DUAL FOCUS TIMER (Stopwatch Primary + Countdown)
+    // 6. DUAL FOCUS TIMER
     // ===========================================================
     let timerMode = 'stopwatch';
     let timerSeconds = 0;
@@ -2245,30 +2216,18 @@
       const tabCd = document.getElementById('timer-tab-countdown');
 
       if (display) display.textContent = formatHMS(timerSeconds);
-      if (startBtn) {
-        startBtn.textContent = timerRunning
-          ? 'Pause'
-          : (isRestTimerActive ? 'Start Break' : 'Start Focus');
-      }
+      if (startBtn) startBtn.textContent = timerRunning ? 'Pause' : (isRestTimerActive ? 'Start Break' : 'Start Focus');
       if (subtext) {
         subtext.textContent = isRestTimerActive
           ? 'Protected rest break — relax away from your books.'
-          : (timerMode === 'stopwatch'
-              ? 'Stopwatch counts upward — zero clock anxiety.'
-              : 'Countdown interval — steady pace until the bell.');
+          : (timerMode === 'stopwatch' ? 'Stopwatch counts upward — zero clock anxiety.' : 'Countdown interval — steady pace until the bell.');
       }
       if (attachedEl) attachedEl.textContent = timerAttachedTaskName || 'General Study';
       if (clearBtn) clearBtn.classList.toggle('hidden', !timerAttachedTaskName);
       if (presets) presets.classList.toggle('hidden', timerMode !== 'countdown');
-
       if (tabSw && tabCd) {
-        if (timerMode === 'stopwatch') {
-          tabSw.className = 'px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-sm';
-          tabCd.className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900';
-        } else {
-          tabSw.className = 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900';
-          tabCd.className = 'px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-sm';
-        }
+        tabSw.className = timerMode === 'stopwatch' ? 'px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-sm' : 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900';
+        tabCd.className = timerMode === 'countdown' ? 'px-3 py-1 rounded-lg bg-white text-indigo-700 shadow-sm' : 'px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900';
       }
     }
 
@@ -2303,9 +2262,7 @@
     function setCountdownMinutes(mins, silent = false) {
       const clamped = Math.max(1, Math.min(240, Number(mins) || 25));
       countdownTotalSeconds = clamped * 60;
-      if (!silent && isRestTimerActive) {
-        clearTimerTask();
-      }
+      if (!silent && isRestTimerActive) clearTimerTask();
       if (timerMode === 'countdown') {
         if (timerRunning) toggleTimer();
         timerSeconds = countdownTotalSeconds;
@@ -2322,11 +2279,7 @@
         updateTimerUI();
         return;
       }
-
-      if (timerMode === 'countdown' && timerSeconds <= 0) {
-        timerSeconds = countdownTotalSeconds;
-      }
-
+      if (timerMode === 'countdown' && timerSeconds <= 0) timerSeconds = countdownTotalSeconds;
       timerRunning = true;
       updateTimerUI();
 
@@ -2343,7 +2296,6 @@
             clearInterval(timerInterval);
             timerInterval = null;
             timerRunning = false;
-
             if (isRestTimerActive) {
               const today = getTodayStr();
               if (!state.restTaken) state.restTaken = {};
@@ -2382,7 +2334,7 @@
       if (isRestTimerActive) {
         isRestTimerActive = false;
         clearTimerTask();
-        showToast('Rest break timer reset — ready to study whenever you are!');
+        showToast('Rest break timer reset — ready to study!');
         updateTimerUI();
         return;
       }
@@ -2404,7 +2356,7 @@
     }
 
     // ===========================================================
-    // 7. MARKABLE DAYS CALENDAR + DAY DRAWER
+    // 7. MARKABLE DAYS CALENDAR + 7-DAY STRIP + DAY DRAWER
     // ===========================================================
     function getExamDatesMap() {
       const map = {};
@@ -2424,10 +2376,8 @@
       const examMap = getExamDatesMap();
       if (examMap[dateStr]) return 'exam';
       if (state.dayOverrides[dateStr]) return state.dayOverrides[dateStr];
-
       const tasks = state.tasks.filter(t => t.date === dateStr);
       if (tasks.length === 0) return 'empty';
-
       const done = tasks.filter(t => t.completed).length;
       if (done === tasks.length) return 'win';
       if (done > 0) return 'partial';
@@ -2445,17 +2395,38 @@
       renderCalendar();
     }
 
+    function render7DayStrip() {
+      const strip = document.getElementById('calendar-7day-strip');
+      if (!strip) return;
+      const today = getTodayStr();
+      let html = '';
+      for (let i = 0; i < 7; i++) {
+        const dStr = addDays(today, i);
+        const [y, m, d] = dStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        const wk = dt.toLocaleDateString(undefined, { weekday: 'short' });
+        const st = computeDayStatus(dStr);
+        const dotCls = st === 'win' ? 'bg-emerald-500' : st === 'partial' ? 'bg-amber-400' : st === 'rest' ? 'bg-sky-400' : st === 'exam' ? 'bg-indigo-600' : 'bg-slate-300';
+        html += `
+          <button onclick="handleCalendarDayClick('${dStr}', event)"
+            class="p-2 rounded-xl border ${i === 0 ? 'border-indigo-500 bg-indigo-50/70' : 'border-slate-200/80 bg-slate-50/50 hover:border-indigo-300'} flex flex-col items-center gap-1 transition-all">
+            <span class="text-[10px] font-semibold text-slate-500">${wk}</span>
+            <span class="text-xs sm:text-sm font-bold text-slate-900">${d}</span>
+            <span class="w-2 h-2 rounded-full ${dotCls}"></span>
+          </button>
+        `;
+      }
+      strip.innerHTML = html;
+    }
+
     function renderCalendar() {
+      render7DayStrip();
       const year = calendarMonthDate.getFullYear();
       const month = calendarMonthDate.getMonth();
       const titleEl = document.getElementById('calendar-month-title');
       const badgeEl = document.getElementById('calendar-countdown-badge');
-      if (titleEl) {
-        titleEl.textContent = new Date(year, month, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
-      }
-      if (badgeEl) {
-        badgeEl.textContent = getCountdownText();
-      }
+      if (titleEl) titleEl.textContent = new Date(year, month, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      if (badgeEl) badgeEl.textContent = getCountdownText();
 
       const grid = document.getElementById('calendar-grid');
       if (!grid) return;
@@ -2498,7 +2469,6 @@
         }
 
         const todayRing = isToday ? 'ring-2 ring-indigo-600 ring-offset-1' : '';
-
         cellsHTML += `
           <button onclick="handleCalendarDayClick('${dateStr}', event)"
             class="h-16 sm:h-24 p-1.5 sm:p-2.5 rounded-xl border text-left flex flex-col justify-between transition-all cursor-pointer relative ${tileStyle} ${todayRing}">
@@ -2515,7 +2485,6 @@
           </button>
         `;
       }
-
       grid.innerHTML = cellsHTML;
     }
 
@@ -2533,16 +2502,10 @@
       if (title) title.textContent = formatReadableDate(dateStr);
       const status = computeDayStatus(dateStr);
       const labels = {
-        win: 'Full Win Day',
-        partial: 'Partial Progress',
-        rest: 'Planned Rest / Buffer',
-        exam: 'Exam Day',
-        missed: 'Missed / Pending Rollover',
-        planned: 'Scheduled Study Day',
-        empty: 'Open Day'
+        win: 'Full Win Day', partial: 'Partial Progress', rest: 'Planned Rest / Buffer',
+        exam: 'Exam Day', missed: 'Missed / Pending Rollover', planned: 'Scheduled Study Day', empty: 'Open Day'
       };
       if (subtitle) subtitle.textContent = labels[status] || 'Day Summary';
-
       document.getElementById('day-drawer-backdrop').classList.remove('hidden');
       document.getElementById('day-drawer').classList.remove('translate-x-full');
       switchDrawerTab('tasks');
@@ -2578,11 +2541,7 @@
       ['tasks', 'notes', 'thoughts'].forEach(t => {
         const el = document.getElementById(`dtab-${t}`);
         if (!el) return;
-        if (t === tab) {
-          el.className = 'pb-2.5 border-b-2 border-indigo-600 text-indigo-600';
-        } else {
-          el.className = 'pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800';
-        }
+        el.className = t === tab ? 'pb-2.5 border-b-2 border-indigo-600 text-indigo-600' : 'pb-2.5 border-b-2 border-transparent text-slate-500 hover:text-slate-800';
       });
       renderDrawerContent();
     }
@@ -2617,40 +2576,25 @@
         `;
       } else if (activeDrawerTab === 'notes') {
         const dayNotes = state.notes.filter(n => n.updatedDate === selectedDrawerDate);
-        if (dayNotes.length === 0) {
-          container.innerHTML = `
-            <div class="text-center py-8 space-y-3">
-              <p class="text-sm text-slate-500">No study notes updated on this date.</p>
-              <button onclick="closeDayDrawer(); switchView('notes'); createNewBlankNote();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Create Study Note</button>
-            </div>
-          `;
-        } else {
-          container.innerHTML = dayNotes.map(n => `
-            <div onclick="closeDayDrawer(); switchView('notes'); selectNote('${n.id}');"
-              class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 cursor-pointer space-y-1">
-              <div class="text-xs font-bold text-indigo-600">${escapeHtml(n.subject || 'General')}</div>
-              <div class="text-sm font-semibold text-slate-900">${escapeHtml(n.topic || 'Untitled Note')}</div>
-              <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(n.content || '')}</p>
-            </div>
-          `).join('');
-        }
+        container.innerHTML = dayNotes.length === 0
+          ? `<div class="text-center py-8 space-y-3"><p class="text-sm text-slate-500">No study notes updated on this date.</p><button onclick="closeDayDrawer(); switchView('notes'); createNewBlankNote();" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Create Study Note</button></div>`
+          : dayNotes.map(n => `
+              <div onclick="closeDayDrawer(); switchView('notes'); selectNote('${n.id}');" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-400 cursor-pointer space-y-1">
+                <div class="text-xs font-bold text-indigo-600">${escapeHtml(n.subject || 'General')}</div>
+                <div class="text-sm font-semibold text-slate-900">${escapeHtml(n.topic || 'Untitled Note')}</div>
+                <p class="text-xs text-slate-500 line-clamp-2">${escapeHtml(n.content || '')}</p>
+              </div>
+            `).join('');
       } else if (activeDrawerTab === 'thoughts') {
         const dayThoughts = state.thoughts.filter(th => th.date === selectedDrawerDate);
-        if (dayThoughts.length === 0) {
-          container.innerHTML = `
-            <div class="text-center py-8 space-y-3">
-              <p class="text-sm text-slate-500">No private thought dumps on this day.</p>
-              <button onclick="closeDayDrawer(); openOverwhelmedModal();" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-semibold">Open Calm Brain-Dump</button>
-            </div>
-          `;
-        } else {
-          container.innerHTML = dayThoughts.map(th => `
-            <div class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-100 space-y-1.5">
-              <p class="text-xs text-slate-700">"${escapeHtml(th.raw)}"</p>
-              ${th.starterTask ? `<div class="text-[11px] font-semibold text-teal-800">10-min Step: ${escapeHtml(th.starterTask)}</div>` : ''}
-            </div>
-          `).join('');
-        }
+        container.innerHTML = dayThoughts.length === 0
+          ? `<div class="text-center py-8 space-y-3"><p class="text-sm text-slate-500">No private thought dumps on this day.</p><button onclick="closeDayDrawer(); openOverwhelmedModal();" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-semibold">Open Calm Brain-Dump</button></div>`
+          : dayThoughts.map(th => `
+              <div class="p-3.5 rounded-xl bg-teal-50/50 border border-teal-100 space-y-1.5">
+                <p class="text-xs text-slate-700">"${escapeHtml(th.raw)}"</p>
+                ${th.starterTask ? `<div class="text-[11px] font-semibold text-teal-800">10-min Step: ${escapeHtml(th.starterTask)}</div>` : ''}
+              </div>
+            `).join('');
       }
     }
 
@@ -2661,14 +2605,8 @@
       const topic = document.getElementById('drawer-task-topic').value.trim();
       if (!subj || !topic) return;
       state.tasks.push({
-        id: uid(),
-        date: selectedDrawerDate,
-        subject: subj,
-        topic,
-        type: 'learn',
-        minutes: 45,
-        priority: 'normal',
-        completed: false
+        id: uid(), date: selectedDrawerDate, subject: subj, topic,
+        type: 'learn', minutes: 45, priority: 'normal', completed: false
       });
       saveState();
       renderCalendar();
@@ -2678,8 +2616,201 @@
     }
 
     // ===========================================================
-    // 8. SYLLABUS & TIMETABLE SETUP + ROUTINE GENERATOR
+    // 8. UNIVERSAL DATE PARSER + NOISE FILTER + SETUP & ROUTINE
     // ===========================================================
+    const MONTH_NAME_MAP = {
+      jan: 1, january: 1, feb: 2, february: 2, mar: 3, march: 3, apr: 4, april: 4,
+      may: 5, jun: 6, june: 6, jul: 7, july: 7, aug: 8, august: 8,
+      sep: 9, sept: 9, september: 9, oct: 10, october: 10, nov: 11, november: 11, dec: 12, december: 12
+    };
+
+    function normalizeYear(yRaw) {
+      const clean = String(yRaw || '').replace(/^['’]/, '');
+      const num = parseInt(clean, 10);
+      if (Number.isNaN(num)) return null;
+      return clean.length === 2 ? 2000 + num : num;
+    }
+
+    function buildValidISO(year, month, day) {
+      if (!year || !month || !day) return '';
+      if (year < 2000 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) return '';
+      const dt = new Date(year, month - 1, day);
+      if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) return '';
+      return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    }
+
+    /**
+     * Universal Date Parser -> returns { iso: 'YYYY-MM-DD', matched: '...' } or null.
+     * Supports ordinals ("03rd Jan 2027", "21st Dec '26", "Sunday, 03rd Jan 2027"),
+     * Day-Month-Year ("5-Jan-2027", "09/Jan/2027"), Month-Day-Year ("January 03rd, 2027"),
+     * ISO ("2027-01-03", "2027/01/03"), and Indian numeric ("03/01/2027", "03.01.2027", "3/1/27").
+     */
+    function parseAnyDateToISO(str) {
+      const s = String(str || '');
+
+      // 1. ISO: YYYY-MM-DD or YYYY/MM/DD
+      const isoRx = /\b(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})\b/;
+      const mIso = s.match(isoRx);
+      if (mIso) {
+        const iso = buildValidISO(parseInt(mIso[1], 10), parseInt(mIso[2], 10), parseInt(mIso[3], 10));
+        if (iso) return { iso, matched: mIso[0] };
+      }
+
+      // 2. Day + (st|nd|rd|th)? + MonthName + Year (4-digit or '26 / 27)
+      const dMonYRx = /\b(\d{1,2})(?:st|nd|rd|th)?[\s\-\/]+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?,?[\s\-\/]+(['’]?\d{2,4})\b/i;
+      const mDmy = s.match(dMonYRx);
+      if (mDmy) {
+        const day = parseInt(mDmy[1], 10);
+        const month = MONTH_NAME_MAP[mDmy[2].toLowerCase()];
+        const year = normalizeYear(mDmy[3]);
+        const iso = buildValidISO(year, month, day);
+        if (iso) return { iso, matched: mDmy[0] };
+      }
+
+      // 3. MonthName + Day + (st|nd|rd|th)? + Year
+      const monDYRx = /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(['’]?\d{2,4})\b/i;
+      const mMdy = s.match(monDYRx);
+      if (mMdy) {
+        const month = MONTH_NAME_MAP[mMdy[1].toLowerCase()];
+        const day = parseInt(mMdy[2], 10);
+        const year = normalizeYear(mMdy[3]);
+        const iso = buildValidISO(year, month, day);
+        if (iso) return { iso, matched: mMdy[0] };
+      }
+
+      // 4. Numeric DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY, D/M/YY (Indian day-first default with smart fallback)
+      const numRx = /\b(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})\b/;
+      const mNum = s.match(numRx);
+      if (mNum) {
+        let a = parseInt(mNum[1], 10);
+        let b = parseInt(mNum[2], 10);
+        const year = normalizeYear(mNum[3]);
+        // Default DD/MM; if second part > 12 and first <= 12, swap to MM/DD
+        let day = a, month = b;
+        if (b > 12 && a <= 12) { day = b; month = a; }
+        const iso = buildValidISO(year, month, day);
+        if (iso) return { iso, matched: mNum[0] };
+      }
+
+      return null;
+    }
+
+    function cleanSubjectFragment(line, matchedDateStr = '') {
+      let s = String(line || '');
+      if (matchedDateStr) s = s.replace(matchedDateStr, ' ');
+      return s
+        .replace(/\(?\s*(?:exam|date)\s*[:=-]?\s*\)?/gi, ' ')
+        .replace(/\b(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|tues|wed|thu|thur|thurs|fri|sat|sun),?\b/gi, ' ')
+        .replace(/\bpaper\s*[-:]?\s*\d+\b/gi, ' ')
+        .replace(/\b\d{1,2}:\d{2}\s*(?:am|pm)\s*(?:[-–—to]+\s*\d{1,2}:\d{2}\s*(?:am|pm))?\s*(?:\(ist\))?/gi, ' ')
+        .replace(/\b\d+\s*hours?\b/gi, ' ')
+        .replace(/\(?\b\d+\s*marks?\b\)?/gi, ' ')
+        .replace(/\|/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/^[\s\-–—:,|•*]+|[\s\-–—:,|•*]+$/g, '')
+        .trim();
+    }
+
+    function isExamNoiseLine(line) {
+      const s = String(line || '').trim();
+      if (!s || s.length < 3 || /^[\d\W_]+$/.test(s)) return true;
+      const noisePatterns = [
+        /important\s+instructions/i, /examination\s+timings?/i, /official\s+(?:examination|website|time\s*table|date\s*sheet)/i,
+        /passing\s+criteria/i, /reading\s+time/i, /negative\s+marking/i, /admit\s+card/i,
+        /valid\s+photo\s+id/i, /issued\s+by/i, /set\s+up\s+by\s+an\s+act/i,
+        /institute\s+of\s+chartered/i, /examination\s+department/i, /mode\s*:\s*offline/i,
+        /pen\s*&\s*paper/i, /total\s*:\s*\d+\s*marks/i, /duration\s*&?\s*marks/i,
+        /day\s*&\s*date/i, /subject\s+name/i, /exam\s+timings?/i, /^\s*page\s+\d+/i,
+        /^\s*only\s+[a-z\s]+$/i, /^\s*course\s*:/i, /^\s*paper\s*\d*\s*$/i,
+        /^\s*\d+\s*hours?\s*(?:\(\d+\s*marks?\))?\s*$/i, /^\s*\(?\d+\s*marks?\)?\s*$/i,
+        /^\s*\d{1,2}:\d{2}\s*(?:am|pm)/i, /^\s*\(ist\)\s*$/i,
+        /^\s*\d+\.\s+(?:reading|no\s+advance|passing|objective|candidates)/i,
+        /minimum\s+\d+%\s+marks/i, /no\s+advance\s+reading/i, /candidates\s+must\s+carry/i,
+        /new\s+scheme/i, /icai\.org/i
+      ];
+      return noisePatterns.some(rx => rx.test(s));
+    }
+
+    function parseTextLocally(rawText) {
+      const rawLines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const fallbackDate = state.settings.targetDate || addDays(getTodayStr(), 14);
+      const defaultTopics = state.settings.mode === 'timetable'
+        ? ['Slot 1: Core Concepts', 'Slot 2: High-Weightage Practice', 'Slot 3: Quick Cram Revision']
+        : ['Core Concepts', 'Practice & Revision'];
+
+      const subjects = [];
+      const analyzed = rawLines.map(line => {
+        const dateHit = parseAnyDateToISO(line);
+        const cleaned = cleanSubjectFragment(line, dateHit ? dateHit.matched : '');
+        const noise = isExamNoiseLine(line) || (cleaned && isExamNoiseLine(cleaned));
+        return { raw: line, date: dateHit ? dateHit.iso : '', cleaned, noise };
+      });
+
+      const usedIdx = new Set();
+
+      // Pass 1: Pair every detected date line with same-line or adjacent valid subject name
+      for (let i = 0; i < analyzed.length; i++) {
+        const row = analyzed[i];
+        if (!row.date) continue;
+
+        let subjName = '';
+        let topics = [];
+
+        if (row.cleaned && !isExamNoiseLine(row.cleaned) && row.cleaned.length >= 3) {
+          const colonIdx = row.cleaned.indexOf(':');
+          if (colonIdx > 1) {
+            subjName = row.cleaned.slice(0, colonIdx).trim();
+            topics = row.cleaned.slice(colonIdx + 1).split(/[,;]+/).map(t => t.trim()).filter(Boolean);
+          } else {
+            subjName = row.cleaned;
+          }
+          usedIdx.add(i);
+        } else {
+          // Look ahead up to 2 lines, then behind 1 line for the nearest valid subject
+          const neighbors = [i + 1, i + 2, i - 1];
+          for (const nIdx of neighbors) {
+            if (nIdx >= 0 && nIdx < analyzed.length && !usedIdx.has(nIdx)) {
+              const cand = analyzed[nIdx];
+              if (!cand.date && !cand.noise && cand.cleaned.length >= 3) {
+                subjName = cand.cleaned;
+                usedIdx.add(nIdx);
+                break;
+              }
+            }
+          }
+          usedIdx.add(i);
+        }
+
+        if (subjName) {
+          subjects.push({
+            name: subjName,
+            examDate: row.date,
+            priority: 'normal',
+            topics: topics.length ? topics : [...defaultTopics]
+          });
+        }
+      }
+
+      // Pass 2: If no dated lines were found, parse "Subject: topic1, topic2" lines
+      if (subjects.length === 0) {
+        for (const row of analyzed) {
+          if (row.noise || !row.cleaned) continue;
+          const colonIdx = row.cleaned.indexOf(':');
+          if (colonIdx > 1) {
+            const name = row.cleaned.slice(0, colonIdx).trim();
+            const topics = row.cleaned.slice(colonIdx + 1).split(/[,;]+/).map(t => t.trim()).filter(Boolean);
+            if (name) {
+              subjects.push({ name, examDate: fallbackDate, priority: 'normal', topics: topics.length ? topics : [...defaultTopics] });
+            }
+          } else if (row.cleaned.length >= 3 && row.cleaned.length <= 70) {
+            subjects.push({ name: row.cleaned, examDate: fallbackDate, priority: 'normal', topics: [...defaultTopics] });
+          }
+        }
+      }
+
+      return subjects;
+    }
+
     function renderSetupView() {
       setIntakeMode(state.settings.mode || 'both', false);
       const targetInput = document.getElementById('target-date-input');
@@ -2696,20 +2827,13 @@
       if (hoursInput) hoursInput.value = state.settings.dailyHours || 4;
       if (hoursLabel) hoursLabel.textContent = `${state.settings.dailyHours || 4} hrs`;
       if (bufferToggle) bufferToggle.checked = Boolean(state.settings.reserveBuffer);
-
       if (restToggle) restToggle.checked = Boolean(state.settings.enableRestHours);
       if (restInput) restInput.value = state.settings.restHours || 1.5;
       if (restLabel) restLabel.textContent = `${state.settings.restHours || 1.5} hrs`;
       if (restActivity) restActivity.value = state.settings.restActivity || 'Power Nap / Recharge';
       if (restWrap) restWrap.classList.toggle('hidden', !state.settings.enableRestHours);
       updateDailyBalanceHint();
-
-      const modelSel = document.getElementById('local-ai-model-select');
-      const preferToggle = document.getElementById('prefer-local-ai-toggle');
-      if (modelSel && state.settings.localModelId) modelSel.value = state.settings.localModelId;
-      if (preferToggle) preferToggle.checked = Boolean(state.settings.preferLocalAI);
-      if (localAIPipeline) updateLocalAIUI('ready');
-
+      refreshActiveAIEngineBanner();
       renderConfirmationChecklist();
     }
 
@@ -2761,7 +2885,6 @@
         if (hoursLabel) hoursLabel.textContent = `${state.settings.dailyHours} hrs`;
       }
       if (bufferToggle) state.settings.reserveBuffer = bufferToggle.checked;
-
       if (restToggle) {
         state.settings.enableRestHours = restToggle.checked;
         if (restWrap) restWrap.classList.toggle('hidden', !restToggle.checked);
@@ -2771,7 +2894,6 @@
         if (restLabel) restLabel.textContent = `${state.settings.restHours} hrs`;
       }
       if (restActivity) state.settings.restActivity = restActivity.value;
-
       updateDailyBalanceHint();
       saveState();
       renderTodayRestCard(getTodayStr());
@@ -2789,7 +2911,6 @@
       });
     }
 
-    // Auto-compress large phone camera photos so they stay crisp for Vision/OCR while staying well under 3.2 MB
     function compressImageFile(file, maxDimension = 1800, quality = 0.84) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -2812,8 +2933,7 @@
             ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
             const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl;
-            resolve({ dataUrl, base64, mimeType: 'image/jpeg' });
+            resolve({ dataUrl, base64: dataUrl.includes(',') ? dataUrl.split(',')[1] : dataUrl, mimeType: 'image/jpeg' });
           };
           img.src = String(e.target.result || '');
         };
@@ -2821,7 +2941,6 @@
       });
     }
 
-    // Lazy-load Tesseract.js v5 only when offline/local image OCR is needed
     let tesseractLoadPromise = null;
     function loadTesseractScript() {
       if (window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -2831,10 +2950,7 @@
         script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
         script.async = true;
         script.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error('TESSERACT_MISSING')));
-        script.onerror = () => {
-          tesseractLoadPromise = null;
-          reject(new Error('TESSERACT_LOAD_FAILED'));
-        };
+        script.onerror = () => { tesseractLoadPromise = null; reject(new Error('TESSERACT_LOAD_FAILED')); };
         document.head.appendChild(script);
       });
       return tesseractLoadPromise;
@@ -2850,10 +2966,7 @@
           }
         }
       });
-      return String(result?.data?.text || '')
-        .replace(/[ \t]+\n/g, '\n')
-        .replace(/\n{3,}/g, '\n\n')
-        .trim();
+      return String(result?.data?.text || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     }
 
     async function runManualImageOCR() {
@@ -2864,11 +2977,7 @@
       const btn = document.getElementById('run-image-ocr-btn');
       const statusEl = document.getElementById('uploaded-file-status');
       const oldText = btn ? btn.textContent : '';
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Reading image...';
-      }
-
+      if (btn) { btn.disabled = true; btn.textContent = 'Reading image...'; }
       try {
         const extracted = await extractTextFromImageOCR(uploadedFileData.dataUrl, (status, pct) => {
           if (statusEl) {
@@ -2876,26 +2985,20 @@
             statusEl.classList.remove('hidden');
           }
         });
-
         if (extracted && extracted.length >= 10) {
           const ta = document.getElementById('syllabus-text-input');
           if (ta) ta.value = extracted;
           uploadedFileData.text = extracted;
           uploadedFileData.ocrDone = true;
           if (statusEl) statusEl.textContent = `OCR extracted text from "${uploadedFileData.name}" — ready for Offline/Local AI!`;
-          showToast('Image text extracted locally via OCR! Review or click Extract Checklist.', 'success');
+          showToast('Image text extracted locally via OCR!', 'success');
         } else {
-          showToast('OCR could not read clear text from this photo. Try a brighter/sharper photo or add your Gemini API key in AI Hub.', 'warn');
-          if (statusEl) statusEl.textContent = `Attached image: ${uploadedFileData.name} (Add Gemini API key in AI Hub for vision scanning)`;
+          showToast('OCR could not read clear text. Try a sharper photo or add your Gemini key in AI Hub.', 'warn');
         }
       } catch (err) {
-        console.warn('Offline OCR error:', err);
-        showToast('Could not load Tesseract OCR (first use needs internet to cache ~15 MB).', 'error');
+        showToast('Could not load Tesseract OCR (first use needs internet to cache).', 'error');
       } finally {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = oldText;
-        }
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
       }
     }
 
@@ -2907,73 +3010,45 @@
       const ocrBtn = document.getElementById('run-image-ocr-btn');
       const clearBtn = document.getElementById('clear-upload-btn');
       if (input) input.value = '';
-      if (statusEl) {
-        statusEl.textContent = '';
-        statusEl.classList.add('hidden');
-      }
-      if (previewEl) {
-        previewEl.src = '';
-        previewEl.classList.add('hidden');
-      }
+      if (statusEl) { statusEl.textContent = ''; statusEl.classList.add('hidden'); }
+      if (previewEl) { previewEl.src = ''; previewEl.classList.add('hidden'); }
       if (ocrBtn) ocrBtn.classList.add('hidden');
       if (clearBtn) clearBtn.classList.add('hidden');
       showToast('Uploaded file cleared');
     }
 
     async function extractTextFromPDF(arrayBuffer) {
-      if (!window.pdfjsLib) {
-        throw new Error('PDFJS_UNAVAILABLE');
-      }
-
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
+      if (!window.pdfjsLib) throw new Error('PDFJS_UNAVAILABLE');
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       let pdfDoc = null;
       try {
         pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer.slice(0) }).promise;
       } catch (workerErr) {
-        // Fallback to main-thread parsing if worker fails (e.g., offline or strict CSP)
-        pdfDoc = await window.pdfjsLib.getDocument({
-          data: arrayBuffer.slice(0),
-          disableWorker: true
-        }).promise;
+        pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer.slice(0), disableWorker: true }).promise;
       }
-
       try {
         const totalPages = pdfDoc.numPages || 0;
-        const MAX_PDF_PAGES = 25; // Memory guardrail for 4 GB RAM mobile devices
-        const pagesRead = Math.min(totalPages, MAX_PDF_PAGES);
+        const pagesRead = Math.min(totalPages, 25);
         const pageChunks = [];
-
         for (let pageNum = 1; pageNum <= pagesRead; pageNum++) {
           const page = await pdfDoc.getPage(pageNum);
           const content = await page.getTextContent();
           let pageText = '';
           let lastY = null;
-
           for (const item of content.items || []) {
             const str = typeof item.str === 'string' ? item.str : '';
             if (!str) continue;
             const currentY = Array.isArray(item.transform) ? item.transform[5] : null;
-            if (lastY !== null && currentY !== null && Math.abs(currentY - lastY) > 4) {
-              pageText += '\n';
-            } else if (pageText && !pageText.endsWith('\n') && !pageText.endsWith(' ')) {
-              pageText += ' ';
-            }
+            if (lastY !== null && currentY !== null && Math.abs(currentY - lastY) > 4) pageText += '\n';
+            else if (pageText && !pageText.endsWith('\n') && !pageText.endsWith(' ')) pageText += ' ';
             pageText += str;
             if (item.hasEOL) pageText += '\n';
             if (currentY !== null) lastY = currentY;
           }
-
           const cleaned = pageText.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
           if (cleaned) pageChunks.push(cleaned);
         }
-
-        return {
-          text: pageChunks.join('\n\n').trim(),
-          totalPages,
-          pagesRead
-        };
+        return { text: pageChunks.join('\n\n').trim(), totalPages, pagesRead };
       } finally {
         if (pdfDoc && typeof pdfDoc.destroy === 'function') {
           try { await pdfDoc.destroy(); } catch (e) {}
@@ -2989,11 +3064,7 @@
       const clearBtn = document.getElementById('clear-upload-btn');
       if (!file) return;
 
-      // Reset image-specific UI elements before processing new file
-      if (previewEl) {
-        previewEl.src = '';
-        previewEl.classList.add('hidden');
-      }
+      if (previewEl) { previewEl.src = ''; previewEl.classList.add('hidden'); }
       if (ocrBtn) ocrBtn.classList.add('hidden');
       if (clearBtn) clearBtn.classList.add('hidden');
 
@@ -3001,165 +3072,80 @@
       const isText = file.type === 'text/plain' || /\.txt$/i.test(file.name);
       const isImage = (file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|webp)$/i.test(file.name);
 
-      // 1. Handle PDF files locally with PDF.js first
       if (isPdf) {
-        if (file.size > 15 * 1024 * 1024) {
-          showToast('PDF is over 15 MB. Please upload a smaller syllabus file.', 'warn');
-          event.target.value = '';
-          return;
-        }
-
-        if (statusEl) {
-          statusEl.textContent = `Reading "${file.name}" locally with PDF.js...`;
-          statusEl.classList.remove('hidden');
-        }
-
+        if (file.size > 15 * 1024 * 1024) { showToast('PDF is over 15 MB.', 'warn'); event.target.value = ''; return; }
+        if (statusEl) { statusEl.textContent = `Reading "${file.name}" locally with PDF.js...`; statusEl.classList.remove('hidden'); }
         try {
           const buffer = await file.arrayBuffer();
           const { text, totalPages, pagesRead } = await extractTextFromPDF(buffer);
-
           if (text && text.length >= 30) {
             const cappedText = text.slice(0, 25000);
             const ta = document.getElementById('syllabus-text-input');
             if (ta) ta.value = cappedText;
-
-            uploadedFileData = {
-              name: file.name,
-              mimeType: 'application/pdf',
-              text: cappedText,
-              base64: null,
-              isPdfTextExtracted: true
-            };
-
-            if (statusEl) {
-              statusEl.textContent = `Extracted text from ${pagesRead}/${totalPages} page(s) via PDF.js: ${file.name}`;
-              statusEl.classList.remove('hidden');
-            }
+            uploadedFileData = { name: file.name, mimeType: 'application/pdf', text: cappedText, base64: null, isPdfTextExtracted: true };
+            if (statusEl) { statusEl.textContent = `Extracted text from ${pagesRead}/${totalPages} page(s) via PDF.js: ${file.name}`; statusEl.classList.remove('hidden'); }
             if (clearBtn) clearBtn.classList.remove('hidden');
-            showToast(`PDF text extracted locally (${pagesRead} page${pagesRead > 1 ? 's' : ''}) — ready for Offline/Local AI!`, 'success');
+            showToast(`PDF text extracted locally (${pagesRead} page${pagesRead > 1 ? 's' : ''})!`, 'success');
             return;
           }
-
-          // Very little text found -> likely a scanned/image-only PDF
           if (file.size <= 8 * 1024 * 1024) {
             const base64 = await readFileAsBase64(file);
-            uploadedFileData = {
-              name: file.name,
-              mimeType: 'application/pdf',
-              base64,
-              text: '',
-              isPdfTextExtracted: false
-            };
+            uploadedFileData = { name: file.name, mimeType: 'application/pdf', base64, text: '', isPdfTextExtracted: false };
             if (statusEl) {
-              statusEl.textContent = `Scanned/image PDF attached (${file.name}) — add your Gemini API key in AI Hub to scan`;
+              statusEl.textContent = getUserApiKey()
+                ? `Scanned PDF attached (${file.name}) — will auto-route to Gemini Vision`
+                : `Scanned PDF attached (${file.name}) — add your Gemini API key in AI Hub to scan`;
               statusEl.classList.remove('hidden');
             }
             if (clearBtn) clearBtn.classList.remove('hidden');
-            showToast('No selectable text found (scanned PDF). Add your Gemini API key in AI Hub to scan it.', 'info');
+            showToast('Scanned PDF detected (no selectable text).', 'info');
           } else {
             uploadedFileData = null;
             if (statusEl) statusEl.classList.add('hidden');
-            showToast('This appears to be a scanned PDF over 8 MB. Compress it or upload a photo/text instead.', 'warn');
+            showToast('Scanned PDF exceeds 8 MB. Upload a photo or text instead.', 'warn');
             event.target.value = '';
           }
           return;
         } catch (err) {
-          console.warn('PDF.js extraction failed, falling back if possible:', err);
-          if (file.size <= 8 * 1024 * 1024) {
-            try {
-              const base64 = await readFileAsBase64(file);
-              uploadedFileData = { name: file.name, mimeType: 'application/pdf', base64, text: '', isPdfTextExtracted: false };
-              if (statusEl) {
-                statusEl.textContent = `Attached PDF for Gemini Vision (your API key): ${file.name}`;
-                statusEl.classList.remove('hidden');
-              }
-              if (clearBtn) clearBtn.classList.remove('hidden');
-              showToast(`Loaded "${file.name}" for parsing with your Gemini API key.`, 'info');
-            } catch (readErr) {
-              showToast('Could not read the PDF file.', 'error');
-            }
-          } else {
-            showToast('Could not extract PDF locally and file exceeds 8 MB limit.', 'warn');
-            event.target.value = '';
-          }
+          showToast('Could not read PDF locally.', 'error');
           return;
         }
       }
 
-      // 2. Handle plain text (.txt) files locally
       if (isText) {
-        if (file.size > 2 * 1024 * 1024) {
-          showToast('Text file is over 2 MB. Please paste only the syllabus section.', 'warn');
-          event.target.value = '';
-          return;
-        }
-        try {
-          const content = (await file.text()).slice(0, 25000);
-          const ta = document.getElementById('syllabus-text-input');
-          if (ta) ta.value = content;
-          uploadedFileData = {
-            name: file.name,
-            mimeType: 'text/plain',
-            text: content,
-            base64: null,
-            isPdfTextExtracted: true
-          };
-          if (statusEl) {
-            statusEl.textContent = `Loaded text file: ${file.name}`;
-            statusEl.classList.remove('hidden');
-          }
-          if (clearBtn) clearBtn.classList.remove('hidden');
-          showToast(`Loaded "${file.name}" into the syllabus box!`, 'success');
-        } catch (err) {
-          showToast('Could not read the text file.', 'error');
-        }
+        if (file.size > 2 * 1024 * 1024) { showToast('Text file is over 2 MB.', 'warn'); event.target.value = ''; return; }
+        const content = (await file.text()).slice(0, 25000);
+        const ta = document.getElementById('syllabus-text-input');
+        if (ta) ta.value = content;
+        uploadedFileData = { name: file.name, mimeType: 'text/plain', text: content, base64: null, isPdfTextExtracted: true };
+        if (statusEl) { statusEl.textContent = `Loaded text file: ${file.name}`; statusEl.classList.remove('hidden'); }
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        showToast(`Loaded "${file.name}"!`, 'success');
         return;
       }
 
-      // 3. Handle Image files (PNG/JPG/WebP) — auto-compress large phone camera photos cleanly
       if (isImage) {
-        if (file.size > 15 * 1024 * 1024) {
-          showToast('Photo is over 15 MB. Please pick a smaller image.', 'warn');
-          event.target.value = '';
-          return;
-        }
-
-        if (statusEl) {
-          statusEl.textContent = `Optimizing photo "${file.name}"...`;
-          statusEl.classList.remove('hidden');
-        }
-
+        if (file.size > 15 * 1024 * 1024) { showToast('Photo is over 15 MB.', 'warn'); event.target.value = ''; return; }
+        if (statusEl) { statusEl.textContent = `Optimizing photo "${file.name}"...`; statusEl.classList.remove('hidden'); }
         try {
           const { dataUrl, base64, mimeType } = await compressImageFile(file);
-          uploadedFileData = {
-            name: file.name,
-            mimeType,
-            base64,
-            dataUrl,
-            text: '',
-            isImage: true,
-            ocrDone: false
-          };
-
-          if (previewEl) {
-            previewEl.src = dataUrl;
-            previewEl.classList.remove('hidden');
-          }
+          uploadedFileData = { name: file.name, mimeType, base64, dataUrl, text: '', isImage: true, ocrDone: false };
+          if (previewEl) { previewEl.src = dataUrl; previewEl.classList.remove('hidden'); }
           if (ocrBtn) ocrBtn.classList.remove('hidden');
           if (clearBtn) clearBtn.classList.remove('hidden');
           if (statusEl) {
             const kb = Math.round((base64.length * 0.75) / 1024);
-            statusEl.textContent = `Photo ready (${kb} KB): ${file.name} — Click Extract (Gemini Vision w/ your key) or Read Offline (OCR)`;
+            statusEl.textContent = getUserApiKey()
+              ? `Photo ready (${kb} KB): ${file.name} — Auto-routes to Gemini Vision (or click Offline OCR)`
+              : `Photo ready (${kb} KB): ${file.name} — Click Extract (Offline OCR) or add Gemini key in AI Hub`;
             statusEl.classList.remove('hidden');
           }
-          showToast(`Photo "${file.name}" ready! Works with your Gemini API key or Offline OCR.`, 'success');
+          showToast(`Photo "${file.name}" ready!`, 'success');
         } catch (err) {
-          console.warn('Image upload/compress error:', err);
           showToast('Could not process this image file.', 'error');
         }
         return;
       }
-
       showToast('Unsupported file type. Upload a PDF, photo (PNG/JPG), or TXT file.', 'warn');
     }
 
@@ -3169,129 +3155,39 @@
       const d1 = addDays(today, 9);
       const d2 = addDays(today, 13);
       const d3 = addDays(today, 17);
-      const sampleText = [
-        `Financial Accounting (Exam: ${d1}): Partnership Accounts, Depreciation Methods, Bank Reconciliation Statement, Final Accounts`,
-        `Business Law (Exam: ${d2}): Indian Contract Act 1872, Sale of Goods Act, Partnership Act Basics`,
-        `Business Economics (Exam: ${d3}): Demand & Supply Elasticity, Production & Cost Curves, Market Structures`
-      ].join('\n');
-
       const ta = document.getElementById('syllabus-text-input');
-      if (ta) ta.value = sampleText;
+      if (ta) {
+        ta.value = [
+          `Financial Accounting (Exam: ${d1}): Partnership Accounts, Depreciation Methods, Bank Reconciliation, Final Accounts`,
+          `Business Law (Exam: ${d2}): Indian Contract Act 1872, Sale of Goods Act, Partnership Act Basics`,
+          `Business Economics (Exam: ${d3}): Demand & Supply Elasticity, Production & Cost Curves, Market Structures`
+        ].join('\n');
+      }
       state.settings.mode = 'both';
       state.settings.targetDate = d3;
       state.parsedPlan.subjects = [
-        {
-          name: 'Financial Accounting',
-          examDate: d1,
-          priority: 'high',
-          topics: ['Partnership Accounts', 'Depreciation Methods', 'Bank Reconciliation Statement', 'Final Accounts']
-        },
-        {
-          name: 'Business Law',
-          examDate: d2,
-          priority: 'normal',
-          topics: ['Indian Contract Act 1872', 'Sale of Goods Act', 'Partnership Act Basics']
-        },
-        {
-          name: 'Business Economics',
-          examDate: d3,
-          priority: 'normal',
-          topics: ['Demand & Supply Elasticity', 'Production & Cost Curves', 'Market Structures']
-        }
+        { name: 'Financial Accounting', examDate: d1, priority: 'high', topics: ['Partnership Accounts', 'Depreciation Methods', 'Bank Reconciliation', 'Final Accounts'] },
+        { name: 'Business Law', examDate: d2, priority: 'normal', topics: ['Indian Contract Act 1872', 'Sale of Goods Act', 'Partnership Act Basics'] },
+        { name: 'Business Economics', examDate: d3, priority: 'normal', topics: ['Demand & Supply Elasticity', 'Production & Cost Curves', 'Market Structures'] }
       ];
       saveState();
       renderSetupView();
       showToast('Sample Exam Preset loaded! Review the checklist & click Generate.', 'success');
     }
 
-    function localParseSyllabusText(rawText) {
-      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const subjects = [];
-      const fallbackDate = state.settings.targetDate || addDays(getTodayStr(), 14);
-
-      lines.forEach(line => {
-        let examDate = '';
-        let cleanedLine = line;
-
-        const isoMatch = line.match(/(\d{4}-\d{2}-\d{2})/);
-        const dmyMatch = !isoMatch ? line.match(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})\b/) : null;
-
-        if (isoMatch) {
-          examDate = isoMatch[1];
-          cleanedLine = line.replace(/\(?\s*(?:exam|date)?\s*[:=-]?\s*\d{4}-\d{2}-\d{2}\s*\)?/i, '').trim();
-        } else if (dmyMatch) {
-          const dd = String(dmyMatch[1]).padStart(2, '0');
-          const mm = String(dmyMatch[2]).padStart(2, '0');
-          const yyyy = dmyMatch[3];
-          if (Number(mm) >= 1 && Number(mm) <= 12 && Number(dd) >= 1 && Number(dd) <= 31) {
-            examDate = `${yyyy}-${mm}-${dd}`;
-            cleanedLine = line.replace(/\(?\s*(?:exam|date)?\s*[:=-]?\s*\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}\s*\)?/i, '').trim();
-          }
-        }
-
-        const colonIdx = cleanedLine.indexOf(':');
-        if (colonIdx > 0) {
-          const name = cleanedLine.slice(0, colonIdx).trim();
-          const topicsStr = cleanedLine.slice(colonIdx + 1).trim();
-          const topics = topicsStr.split(/[,;|]+/).map(t => t.trim()).filter(Boolean);
-          subjects.push({
-            name: name || 'General Subject',
-            examDate: examDate || (state.settings.mode === 'syllabus' ? '' : fallbackDate),
-            priority: 'normal',
-            topics: topics.length ? topics : ['Core Concepts & Overview', 'Practice Problems', 'Past Paper Revision']
-          });
-        } else if (cleanedLine) {
-          subjects.push({
-            name: cleanedLine,
-            examDate: examDate || (state.settings.mode === 'syllabus' ? '' : fallbackDate),
-            priority: 'normal',
-            topics: state.settings.mode === 'timetable'
-              ? ['Slot 1: Core Concepts', 'Slot 2: High-Weightage Practice', 'Slot 3: Quick Cram Revision']
-              : ['Core Concepts', 'Practice & Revision']
-          });
-        }
-      });
-
-      return subjects.length ? subjects : [{
-        name: 'General Study',
-        examDate: fallbackDate,
-        priority: 'normal',
-        topics: ['Unit 1: Foundations', 'Unit 2: Core Practice', 'Unit 3: Full Revision']
-      }];
-    }
-
     async function parseSyllabusInput() {
-      updateSettingsFromUI();
-      let textVal = (document.getElementById('syllabus-text-input')?.value || '').trim();
-      if (!textVal && !uploadedFileData) {
-        showToast('Paste your syllabus/timetable, upload a file/photo, or click "Load Sample Exam Preset".', 'warn');
+      const textVal = (document.getElementById('syllabus-text-input')?.value || '').trim();
+      const hasVisualFile = Boolean(uploadedFileData && uploadedFileData.base64 && !uploadedFileData.ocrDone);
+      if (!textVal && !hasVisualFile) {
+        showToast('Upload a PDF/photo or paste your syllabus/timetable text first.', 'warn');
         return;
       }
 
       const btn = document.getElementById('parse-btn');
-      const oldHTML = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<span>Extracting checklist...</span>';
+      const oldText = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.innerHTML = '<span>Extracting checklist...</span>'; }
 
       try {
-        // If user uploaded an image and explicitly prefers Local AI (offline), run Tesseract OCR first
-        if (uploadedFileData && uploadedFileData.isImage && !uploadedFileData.ocrDone && state.settings.preferLocalAI) {
-          btn.innerHTML = '<span>Reading photo offline (OCR)...</span>';
-          try {
-            const ocrText = await extractTextFromImageOCR(uploadedFileData.dataUrl);
-            if (ocrText) {
-              textVal = ocrText;
-              uploadedFileData.text = ocrText;
-              uploadedFileData.ocrDone = true;
-              const ta = document.getElementById('syllabus-text-input');
-              if (ta) ta.value = ocrText;
-            }
-          } catch (ocrErr) {
-            console.warn('Pre-parse offline OCR skipped:', ocrErr);
-          }
-          btn.innerHTML = '<span>Extracting checklist...</span>';
-        }
-
         const schema = {
           type: 'OBJECT',
           properties: {
@@ -3302,7 +3198,6 @@
                 properties: {
                   name: { type: 'STRING' },
                   examDate: { type: 'STRING' },
-                  priority: { type: 'STRING' },
                   topics: { type: 'ARRAY', items: { type: 'STRING' } }
                 },
                 required: ['name', 'topics']
@@ -3312,80 +3207,80 @@
           required: ['subjects']
         };
 
-        const modeHint = state.settings.mode === 'timetable'
-          ? 'The student only provided a timetable/date sheet. Extract each subject and examDate (YYYY-MM-DD if visible), and create 3 practical skeleton study slots per subject.'
-          : state.settings.mode === 'syllabus'
-            ? 'The student only provided a syllabus. Extract subjects and chapter/topic names clearly.'
-            : 'Extract subjects, examDate (YYYY-MM-DD if present), and chapter/topic names.';
+        const prompt = `Extract exam subjects, exam dates (convert all dates like "03rd Jan 2027" to YYYY-MM-DD), and study topics/chapters from this ${state.settings.mode} input. Ignore instructions, timings, and marks. If only a timetable is given with no chapters, create 3 study slots per subject ("Core Concepts", "High-Weightage Practice", "Quick Revision").\n\n${textVal || 'Read the attached image/PDF document.'}`;
 
-        const shouldSendInline = Boolean(
-          uploadedFileData &&
-          uploadedFileData.base64 &&
-          !uploadedFileData.ocrDone &&
-          !uploadedFileData.isPdfTextExtracted
-        );
-        const inlineData = shouldSendInline
-          ? { mimeType: uploadedFileData.mimeType, data: uploadedFileData.base64 }
-          : null;
+        let subjects = [];
+        const userKey = getUserApiKey();
 
-        const data = await callGeminiAPI({
-          prompt: `${modeHint}\nToday's date is ${getTodayStr()}.\nRaw input:\n${textVal || '(See attached syllabus/timetable image or PDF)'}`,
-          responseSchema: schema,
-          inlineData
-        });
-
-        const parsedSubjects = Array.isArray(data?.subjects) && data.subjects.length
-          ? data.subjects.map(s => ({
-              name: String(s.name || 'Subject').trim(),
-              examDate: /^\d{4}-\d{2}-\d{2}$/.test(String(s.examDate || '')) ? s.examDate : '',
-              priority: s.priority === 'high' ? 'high' : 'normal',
-              topics: Array.isArray(s.topics) && s.topics.length
-                ? s.topics.map(t => String(t).trim()).filter(Boolean)
-                : ['Core Concepts', 'Practice & Revision']
-            }))
-          : localParseSyllabusText(textVal);
-
-        state.parsedPlan.subjects = parsedSubjects;
-        saveState();
-        renderConfirmationChecklist();
-        showToast(`Extracted ${parsedSubjects.length} subject(s)! Review below & click Generate.`, 'success');
-      } catch (err) {
-        // If Gemini Vision wasn't available (e.g. no user API key saved), fall back to offline Tesseract.js OCR automatically
-        let fallbackText = textVal || uploadedFileData?.text || '';
-        if (uploadedFileData && uploadedFileData.isImage && uploadedFileData.dataUrl && !uploadedFileData.ocrDone) {
-          btn.innerHTML = '<span>No API key / offline — reading photo via OCR...</span>';
+        // If visual file + user key -> Smart Vision Routing directly to Cloud Gemini Vision
+        if (hasVisualFile && userKey) {
+          const aiRes = await callGeminiAPI({
+            prompt,
+            responseSchema: schema,
+            inlineData: { mimeType: uploadedFileData.mimeType, data: uploadedFileData.base64 }
+          });
+          subjects = Array.isArray(aiRes?.subjects) ? aiRes.subjects : [];
+        } else if (hasVisualFile && uploadedFileData.isImage && uploadedFileData.dataUrl) {
+          // No Gemini key -> auto-fallback to Offline Tesseract OCR + Local/Offline parser
+          showToast('No Gemini key saved — running offline OCR on your image...', 'info');
+          const ocrText = await extractTextFromImageOCR(uploadedFileData.dataUrl);
+          if (ocrText) {
+            const ta = document.getElementById('syllabus-text-input');
+            if (ta) ta.value = ocrText;
+            uploadedFileData.text = ocrText;
+            uploadedFileData.ocrDone = true;
+            subjects = parseTextLocally(ocrText);
+          }
+        } else {
+          // Text input (or PDF.js extracted text)
           try {
-            const ocrText = await extractTextFromImageOCR(uploadedFileData.dataUrl);
-            if (ocrText) {
-              fallbackText = ocrText;
-              uploadedFileData.text = ocrText;
-              uploadedFileData.ocrDone = true;
-              const ta = document.getElementById('syllabus-text-input');
-              if (ta) ta.value = ocrText;
-            }
-          } catch (ocrErr) {
-            console.warn('Fallback OCR failed:', ocrErr);
+            const aiRes = await callGeminiAPI({ prompt, responseSchema: schema });
+            subjects = Array.isArray(aiRes?.subjects) ? aiRes.subjects : [];
+          } catch (aiErr) {
+            subjects = parseTextLocally(textVal);
           }
         }
 
-        if (!fallbackText && uploadedFileData && uploadedFileData.mimeType === 'application/pdf' && !uploadedFileData.isPdfTextExtracted) {
-          showToast('This PDF is a scanned image with no text layer. Add your free Gemini API key in AI Hub (or upload a photo for offline OCR) to read it.', 'warn');
-          return;
+        if (!subjects.length && textVal) subjects = parseTextLocally(textVal);
+
+        if (!subjects.length) {
+          showToast('Could not detect subjects automatically. Try editing or adding a subject manually below.', 'warn');
+          state.parsedPlan.subjects = [{ name: 'Subject 1', examDate: state.settings.targetDate || addDays(getTodayStr(), 14), priority: 'normal', topics: ['Chapter 1', 'Chapter 2'] }];
+        } else {
+          state.parsedPlan.subjects = subjects.map(s => {
+            const dateHit = parseAnyDateToISO(s.examDate || '');
+            return {
+              name: String(s.name || 'Untitled Subject').trim(),
+              examDate: dateHit ? dateHit.iso : (state.settings.targetDate || addDays(getTodayStr(), 14)),
+              priority: 'normal',
+              topics: Array.isArray(s.topics) && s.topics.length ? s.topics.map(t => String(t).trim()).filter(Boolean) : ['Core Concepts', 'Practice & Revision']
+            };
+          });
+          // Sync latest exam date as targetDate
+          const validDates = state.parsedPlan.subjects.map(s => s.examDate).filter(Boolean).sort();
+          if (validDates.length) {
+            state.settings.targetDate = validDates[validDates.length - 1];
+            const tdInput = document.getElementById('target-date-input');
+            if (tdInput) tdInput.value = state.settings.targetDate;
+          }
         }
 
-        const fallbackSubjects = localParseSyllabusText(fallbackText);
-        state.parsedPlan.subjects = fallbackSubjects;
         saveState();
         renderConfirmationChecklist();
-        showToast(
-          fallbackText && uploadedFileData?.isImage
-            ? 'Read photo via offline OCR & parsed locally! Review & tweak below.'
-            : 'Parsed using smart local parser! Review & tweak below.',
-          'info'
-        );
+        showToast(`Extracted ${state.parsedPlan.subjects.length} subject(s)! Review and click Generate.`, 'success');
+      } catch (err) {
+        console.warn('Parse error:', err);
+        const fallback = parseTextLocally(textVal);
+        if (fallback.length) {
+          state.parsedPlan.subjects = fallback;
+          saveState();
+          renderConfirmationChecklist();
+          showToast('Parsed using offline smart fallback!', 'info');
+        } else {
+          showToast('Parsing failed. Paste text or add subjects manually.', 'error');
+        }
       } finally {
-        btn.disabled = false;
-        btn.innerHTML = oldHTML;
+        if (btn) { btn.disabled = false; btn.innerHTML = oldText; }
       }
     }
 
@@ -3393,79 +3288,47 @@
       const panel = document.getElementById('confirmation-panel');
       const list = document.getElementById('parsed-subjects-list');
       if (!panel || !list) return;
-
       const subjects = state.parsedPlan.subjects || [];
       panel.classList.toggle('hidden', subjects.length === 0);
       if (subjects.length === 0) return;
 
       list.innerHTML = subjects.map((subj, sIdx) => `
-        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
-            <input type="text" value="${escapeHtml(subj.name)}" oninput="updatePlanSubject(${sIdx}, 'name', this.value)"
-              placeholder="Subject Name"
-              class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold" />
+        <div class="p-4 rounded-2xl border border-slate-200/80 bg-slate-50/50 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="text" value="${escapeHtml(subj.name)}" onchange="updatePlanSubject(${sIdx}, 'name', this.value)"
+              class="flex-1 min-w-[160px] px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-sm font-bold" />
             <input type="date" value="${escapeHtml(subj.examDate || '')}" onchange="updatePlanSubject(${sIdx}, 'examDate', this.value)"
-              title="Exam Date (Optional)"
-              class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-medium" />
+              class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold" />
             <select onchange="updatePlanSubject(${sIdx}, 'priority', this.value)"
-              class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+              class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
               <option value="normal" ${subj.priority !== 'high' ? 'selected' : ''}>Normal Priority</option>
-              <option value="high" ${subj.priority === 'high' ? 'selected' : ''}>Weak / High Priority</option>
+              <option value="high" ${subj.priority === 'high' ? 'selected' : ''}>High Priority / Weak</option>
             </select>
-            <button onclick="removePlanSubject(${sIdx})" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Remove</button>
+            <button onclick="removePlanSubject(${sIdx})" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Remove</button>
           </div>
-
-          <div class="space-y-1.5 pl-1">
+          <div class="flex flex-wrap gap-1.5">
             ${(subj.topics || []).map((topic, tIdx) => `
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span>
-                <input type="text" value="${escapeHtml(topic)}" oninput="updatePlanTopic(${sIdx}, ${tIdx}, this.value)"
-                  class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" />
-                <button onclick="removePlanTopic(${sIdx}, ${tIdx})" class="text-slate-400 hover:text-rose-600 text-sm px-1.5" title="Delete topic">×</button>
-              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700">
+                ${escapeHtml(topic)}
+                <button onclick="removePlanTopic(${sIdx}, ${tIdx})" class="text-slate-400 hover:text-rose-600 font-bold">&times;</button>
+              </span>
             `).join('')}
-            <button onclick="addTopicToPlanSubject(${sIdx})" class="mt-1 text-xs font-semibold text-indigo-600 hover:underline">
-              + Add Chapter / Topic
-            </button>
+            <button onclick="addTopicPrompt(${sIdx})" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">+ Topic</button>
           </div>
         </div>
       `).join('');
     }
 
-    function addEmptySubjectToPlan() {
-      state.parsedPlan.subjects.push({
-        name: 'New Subject',
-        examDate: state.settings.targetDate || '',
-        priority: 'normal',
-        topics: ['Chapter 1', 'Chapter 2']
-      });
+    function updatePlanSubject(idx, field, val) {
+      if (!state.parsedPlan.subjects[idx]) return;
+      state.parsedPlan.subjects[idx][field] = val;
+      saveState();
+    }
+
+    function removePlanSubject(idx) {
+      state.parsedPlan.subjects.splice(idx, 1);
       saveState();
       renderConfirmationChecklist();
-    }
-
-    function updatePlanSubject(sIdx, field, value) {
-      if (!state.parsedPlan.subjects[sIdx]) return;
-      state.parsedPlan.subjects[sIdx][field] = value;
-      saveState();
-    }
-
-    function removePlanSubject(sIdx) {
-      state.parsedPlan.subjects.splice(sIdx, 1);
-      saveState();
-      renderConfirmationChecklist();
-    }
-
-    function addTopicToPlanSubject(sIdx) {
-      if (!state.parsedPlan.subjects[sIdx]) return;
-      state.parsedPlan.subjects[sIdx].topics.push('New Chapter');
-      saveState();
-      renderConfirmationChecklist();
-    }
-
-    function updatePlanTopic(sIdx, tIdx, value) {
-      if (!state.parsedPlan.subjects[sIdx]) return;
-      state.parsedPlan.subjects[sIdx].topics[tIdx] = value;
-      saveState();
     }
 
     function removePlanTopic(sIdx, tIdx) {
@@ -3475,120 +3338,83 @@
       renderConfirmationChecklist();
     }
 
+    function addTopicPrompt(sIdx) {
+      const subj = state.parsedPlan.subjects[sIdx];
+      if (!subj) return;
+      subj.topics.push(`New Topic ${subj.topics.length + 1}`);
+      saveState();
+      renderConfirmationChecklist();
+    }
+
+    function addEmptySubjectToPlan() {
+      state.parsedPlan.subjects.push({
+        name: `Subject ${state.parsedPlan.subjects.length + 1}`,
+        examDate: state.settings.targetDate || addDays(getTodayStr(), 14),
+        priority: 'normal',
+        topics: ['Core Concepts', 'Practice & Revision']
+      });
+      saveState();
+      renderConfirmationChecklist();
+    }
+
     function generateStudyRoutine() {
       const subjects = state.parsedPlan.subjects || [];
       if (subjects.length === 0) {
-        showToast('Add at least one subject before generating.', 'warn');
+        showToast('Add at least one subject first.', 'warn');
         return;
       }
 
       const today = getTodayStr();
-      let maxExamDate = state.settings.targetDate || addDays(today, 14);
-      subjects.forEach(s => {
-        if (s.examDate && s.examDate > maxExamDate) maxExamDate = s.examDate;
-      });
-      state.settings.targetDate = maxExamDate;
+      const target = state.settings.targetDate && state.settings.targetDate >= today ? state.settings.targetDate : addDays(today, 14);
+      const totalDays = Math.max(2, daysBetween(today, target));
+      const dailyCap = Math.max(3, Math.min(6, Math.round(state.settings.dailyHours || 4)));
+      const examMap = getExamDatesMap();
 
-      const totalWindowDays = Math.max(3, daysBetween(today, maxExamDate));
-      const dailyCap = Math.max(2, Math.min(5, Math.round(state.settings.dailyHours)));
-
-      // Determine buffer days (~15-20%, e.g., every 6th day if enabled & window >= 7 days)
-      const bufferDates = new Set();
-      if (state.settings.reserveBuffer && totalWindowDays >= 7) {
-        for (let d = 5; d < totalWindowDays - 1; d += 6) {
-          const dtStr = addDays(today, d);
-          const isExamDay = subjects.some(s => s.examDate === dtStr);
-          if (!isExamDay) bufferDates.add(dtStr);
+      // Build list of available study dates (skipping exam days and reserving ~18% buffer days)
+      const studyDates = [];
+      for (let i = 0; i < totalDays; i++) {
+        const dStr = addDays(today, i);
+        if (examMap[dStr]) continue;
+        if (state.settings.reserveBuffer && i > 0 && i % 6 === 5) {
+          state.dayOverrides[dStr] = 'rest';
+          continue;
         }
+        studyDates.push(dStr);
       }
+      if (studyDates.length === 0) studyDates.push(today);
 
-      // Build weighted study task queue
+      // Build weighted task queue sorted by earliest exam date & high priority
+      const sortedSubjs = [...subjects].sort((a, b) => (a.examDate || target).localeCompare(b.examDate || target));
       const queue = [];
-      const sortedSubjects = [...subjects].sort((a, b) => {
-        const da = a.examDate || maxExamDate;
-        const db = b.examDate || maxExamDate;
-        if (da !== db) return da.localeCompare(db);
-        return (b.priority === 'high' ? 1 : 0) - (a.priority === 'high' ? 1 : 0);
-      });
-
-      for (const subj of sortedSubjects) {
-        const deadline = subj.examDate && subj.examDate >= today ? subj.examDate : maxExamDate;
-        const topics = (subj.topics || []).filter(Boolean);
-        topics.forEach(topic => {
-          queue.push({
-            subject: subj.name,
-            topic: `Learn: ${topic}`,
-            type: 'learn',
-            minutes: subj.priority === 'high' ? 60 : 45,
-            priority: subj.priority,
-            deadline
-          });
-          if (state.settings.mode !== 'timetable') {
-            queue.push({
-              subject: subj.name,
-              topic: `Practice & Revise: ${topic}`,
-              type: 'practice',
-              minutes: 40,
-              priority: subj.priority,
-              deadline
-            });
+      for (const s of sortedSubjs) {
+        for (const topic of (s.topics || ['Core Concepts'])) {
+          queue.push({ subject: s.name, topic, type: 'learn', minutes: s.priority === 'high' ? 60 : 45, priority: s.priority, examDate: s.examDate || target });
+          if (s.priority === 'high') {
+            queue.push({ subject: s.name, topic: `Practice: ${topic}`, type: 'practice', minutes: 45, priority: 'high', examDate: s.examDate || target });
           }
-        });
-        queue.push({
-          subject: subj.name,
-          topic: `${subj.name} — Quick Revision & Past Questions`,
-          type: 'revise',
-          minutes: 50,
-          priority: subj.priority,
-          deadline
-        });
+        }
+        queue.push({ subject: s.name, topic: `Final Quick Revision — ${s.name}`, type: 'revise', minutes: 45, priority: s.priority, examDate: s.examDate || target });
       }
 
-      // Replace existing uncompleted auto-generated future tasks while keeping completed history
-      const completedTasks = state.tasks.filter(t => t.completed);
+      // Preserve completed tasks, replace upcoming incomplete tasks cleanly
+      const kept = state.tasks.filter(t => t.completed);
       const newTasks = [];
-      const dayLoad = {};
-
-      // Mark buffer days in dayOverrides
-      bufferDates.forEach(dt => {
-        state.dayOverrides[dt] = 'rest';
-      });
+      const load = {};
 
       for (const item of queue) {
-        const daysUntilDeadline = Math.max(0, daysBetween(today, item.deadline) - 1);
-        let placedDate = null;
-
-        for (let offset = 0; offset <= Math.max(daysUntilDeadline, totalWindowDays); offset++) {
-          const cand = addDays(today, offset);
-          if (bufferDates.has(cand)) continue;
-          const load = dayLoad[cand] || 0;
-          if (load < dailyCap) {
-            placedDate = cand;
-            dayLoad[cand] = load + 1;
-            break;
-          }
-        }
-        if (!placedDate) {
-          placedDate = addDays(today, Math.max(0, daysUntilDeadline));
-        }
-
+        const validDates = studyDates.filter(d => d < item.examDate && (load[d] || 0) < dailyCap);
+        const chosen = validDates.length ? validDates[0] : (studyDates.find(d => (load[d] || 0) < dailyCap) || studyDates[studyDates.length - 1]);
+        load[chosen] = (load[chosen] || 0) + 1;
         newTasks.push({
-          id: uid(),
-          date: placedDate,
-          subject: item.subject,
-          topic: item.topic,
-          type: item.type,
-          minutes: item.minutes,
-          priority: item.priority,
-          completed: false
+          id: uid(), date: chosen, subject: item.subject, topic: item.topic,
+          type: item.type, minutes: item.minutes, priority: item.priority, completed: false
         });
       }
 
-      state.tasks = [...completedTasks, ...newTasks];
+      state.tasks = [...kept, ...newTasks];
       saveState();
-      launchConfettiAt(window.innerWidth / 2, window.innerHeight / 3, 40);
-      const restNote = state.settings.enableRestHours ? ` + ${state.settings.restHours}h daily rest protected` : '';
-      showToast(`Generated ${newTasks.length} balanced study tasks with ${bufferDates.size} buffer day(s)${restNote}!`, 'success');
+      launchConfettiAt(window.innerWidth / 2, window.innerHeight / 3, 35);
+      showToast(`Generated ${newTasks.length} balanced tasks across ${studyDates.length} study days!`, 'success');
       switchView('today');
     }
 
@@ -3596,234 +3422,149 @@
     // 9. STUDY NOTES LIBRARY & AI EXTRACTOR
     // ===========================================================
     function renderNotesView() {
+      if (!activeNoteId && state.notes.length > 0) activeNoteId = state.notes[0].id;
       renderNotesList();
-      if (!activeNoteId && state.notes.length > 0) {
-        selectNote(state.notes[0].id);
-      } else if (activeNoteId) {
-        const exists = state.notes.some(n => n.id === activeNoteId);
-        if (exists) {
-          loadActiveNoteIntoEditor();
-        } else {
-          activeNoteId = state.notes[0]?.id || null;
-          loadActiveNoteIntoEditor();
-        }
-      } else {
-        loadActiveNoteIntoEditor();
-      }
+      populateActiveNoteEditor();
     }
 
     function renderNotesList() {
       const container = document.getElementById('notes-list-container');
-      const query = (document.getElementById('notes-search-input')?.value || '').toLowerCase().trim();
       if (!container) return;
-
+      const q = (document.getElementById('notes-search-input')?.value || '').trim().toLowerCase();
       const filtered = state.notes.filter(n =>
-        !query ||
-        (n.subject || '').toLowerCase().includes(query) ||
-        (n.topic || '').toLowerCase().includes(query) ||
-        (n.content || '').toLowerCase().includes(query)
+        !q || (n.subject || '').toLowerCase().includes(q) || (n.topic || '').toLowerCase().includes(q) || (n.content || '').toLowerCase().includes(q)
       );
-
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">No notes yet. Click "+ New Note" or tap the note icon on any task.</div>`;
+        container.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">No notes yet. Click "+ New Note" above.</div>`;
         return;
       }
-
-      container.innerHTML = filtered.map(n => {
-        const isActive = n.id === activeNoteId;
-        return `
-          <button onclick="selectNote('${n.id}')"
-            class="w-full text-left p-3.5 rounded-2xl border transition-all ${isActive ? 'bg-indigo-50 border-indigo-300 shadow-sm' : 'bg-white border-slate-200/80 hover:border-slate-300'}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 truncate">${escapeHtml(n.subject || 'General')}</span>
-              <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(n.updatedDate || '')}</span>
-            </div>
-            <div class="text-sm font-semibold text-slate-900 truncate mt-0.5">${escapeHtml(n.topic || 'Untitled Note')}</div>
-            <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml((n.content || '').replace(/\n/g, ' ')) || 'Empty note...'}</p>
-          </button>
-        `;
-      }).join('');
+      container.innerHTML = filtered.map(n => `
+        <button onclick="selectNote('${n.id}')"
+          class="w-full text-left p-3.5 rounded-2xl border transition-all ${n.id === activeNoteId ? 'border-indigo-500 bg-indigo-50/70' : 'border-slate-200/80 bg-white hover:border-slate-300'}">
+          <div class="text-[11px] font-bold text-indigo-600 truncate">${escapeHtml(n.subject || 'General')}</div>
+          <div class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(n.topic || 'Untitled Note')}</div>
+          <div class="text-[10px] text-slate-400 mt-1">${escapeHtml(n.updatedDate || '')}</div>
+        </button>
+      `).join('');
     }
 
-    function createNewBlankNote(prefillSubject = '', prefillTopic = '') {
-      const note = {
-        id: uid(),
-        subject: prefillSubject,
-        topic: prefillTopic,
-        content: '',
-        updatedDate: getTodayStr()
-      };
+    function populateActiveNoteEditor() {
+      const note = state.notes.find(n => n.id === activeNoteId);
+      const subj = document.getElementById('note-subject-input');
+      const topic = document.getElementById('note-topic-input');
+      const content = document.getElementById('note-content-input');
+      if (!note) {
+        if (subj) subj.value = '';
+        if (topic) topic.value = '';
+        if (content) content.value = '';
+        return;
+      }
+      if (subj) subj.value = note.subject || '';
+      if (topic) topic.value = note.topic || '';
+      if (content) content.value = note.content || '';
+    }
+
+    function selectNote(id) {
+      activeNoteId = id;
+      renderNotesList();
+      populateActiveNoteEditor();
+    }
+
+    function createNewBlankNote(subject = '', topic = '') {
+      const note = { id: uid(), subject, topic, content: '', updatedDate: getTodayStr() };
       state.notes.unshift(note);
       activeNoteId = note.id;
       saveState();
       renderNotesList();
-      loadActiveNoteIntoEditor();
+      populateActiveNoteEditor();
     }
 
     function openNotesForTask(taskId) {
       const task = state.tasks.find(t => t.id === taskId);
       if (!task) return;
-      const cleanTopic = task.topic.replace(/^(Learn|Practice & Revise):\s*/i, '');
-      let existing = state.notes.find(n =>
-        n.subject.toLowerCase() === task.subject.toLowerCase() &&
-        n.topic.toLowerCase() === cleanTopic.toLowerCase()
-      );
-      if (!existing) {
-        createNewBlankNote(task.subject, cleanTopic);
-      } else {
-        activeNoteId = existing.id;
-      }
+      const existing = state.notes.find(n => (n.topic || '').toLowerCase() === task.topic.toLowerCase());
+      if (existing) activeNoteId = existing.id;
+      else createNewBlankNote(task.subject, task.topic);
       if (selectedDrawerDate) closeDayDrawer();
       switchView('notes');
     }
 
-    function selectNote(noteId) {
-      activeNoteId = noteId;
-      renderNotesList();
-      loadActiveNoteIntoEditor();
-    }
-
-    function loadActiveNoteIntoEditor() {
-      const subjEl = document.getElementById('note-subject-input');
-      const topicEl = document.getElementById('note-topic-input');
-      const contentEl = document.getElementById('note-content-input');
-      const note = state.notes.find(n => n.id === activeNoteId);
-
-      if (!note) {
-        if (subjEl) subjEl.value = '';
-        if (topicEl) topicEl.value = '';
-        if (contentEl) contentEl.value = '';
-        return;
-      }
-      if (subjEl) subjEl.value = note.subject || '';
-      if (topicEl) topicEl.value = note.topic || '';
-      if (contentEl) contentEl.value = note.content || '';
-    }
-
     function saveActiveNote() {
-      const subj = document.getElementById('note-subject-input')?.value || '';
-      const topic = document.getElementById('note-topic-input')?.value || '';
-      const content = document.getElementById('note-content-input')?.value || '';
-
-      if (!activeNoteId) {
-        if (!subj && !topic && !content) return;
-        const note = { id: uid(), subject: subj, topic, content, updatedDate: getTodayStr() };
-        state.notes.unshift(note);
-        activeNoteId = note.id;
-      } else {
-        const note = state.notes.find(n => n.id === activeNoteId);
-        if (note) {
-          note.subject = subj;
-          note.topic = topic;
-          note.content = content;
-          note.updatedDate = getTodayStr();
-        }
-      }
+      if (!activeNoteId) createNewBlankNote();
+      const note = state.notes.find(n => n.id === activeNoteId);
+      if (!note) return;
+      note.subject = document.getElementById('note-subject-input')?.value || '';
+      note.topic = document.getElementById('note-topic-input')?.value || '';
+      note.content = document.getElementById('note-content-input')?.value || '';
+      note.updatedDate = getTodayStr();
       saveState();
       renderNotesList();
-      const status = document.getElementById('note-save-status');
-      if (status) status.textContent = 'Saved locally • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
 
     function deleteActiveNote() {
-      if (!activeNoteId) {
-        showToast('No note selected to delete', 'warn');
-        return;
-      }
+      if (!activeNoteId) return;
       state.notes = state.notes.filter(n => n.id !== activeNoteId);
-      activeNoteId = state.notes.length > 0 ? state.notes[0].id : null;
+      activeNoteId = state.notes.length ? state.notes[0].id : null;
       saveState();
       renderNotesList();
-      loadActiveNoteIntoEditor();
-      showToast('Study note deleted');
+      populateActiveNoteEditor();
+      showToast('Note deleted');
     }
 
-    async function copyActiveNote() {
-      const contentEl = document.getElementById('note-content-input');
-      if (!contentEl || !contentEl.value) {
-        showToast('Nothing to copy yet', 'warn');
-        return;
-      }
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(contentEl.value);
-          showToast('Notes copied to clipboard!', 'success');
-          return;
-        }
-      } catch (err) {}
-      contentEl.select();
+    function copyActiveNote() {
+      const ta = document.getElementById('note-content-input');
+      if (!ta || !ta.value.trim()) { showToast('Nothing to copy yet.', 'warn'); return; }
+      ta.select();
       try {
         document.execCommand('copy');
         showToast('Notes copied to clipboard!', 'success');
-      } catch (err) {
-        showToast('Press Ctrl+C / Cmd+C to copy selected notes.');
+      } catch (e) {
+        showToast('Select the text and press Ctrl+C / Cmd+C to copy.', 'info');
       }
+      window.getSelection()?.removeAllRanges();
     }
 
     async function generateAIStudyNotes() {
-      const subj = (document.getElementById('note-subject-input')?.value || '').trim() || 'General Study';
+      const subject = (document.getElementById('note-subject-input')?.value || '').trim() || 'General Study';
       const topic = (document.getElementById('note-topic-input')?.value || '').trim();
-      const extraContext = (document.getElementById('ai-notes-context')?.value || '').trim();
-
-      if (!topic && !extraContext) {
-        showToast('Enter a Topic / Chapter name first!', 'warn');
+      const context = (document.getElementById('ai-notes-context')?.value || '').trim();
+      if (!topic && !context) {
+        showToast('Enter a Topic or paste textbook context first.', 'warn');
         return;
       }
+      if (!activeNoteId) createNewBlankNote(subject, topic || 'Revision Notes');
 
       const btn = document.getElementById('ai-notes-btn');
-      const oldText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Generating...';
+      const oldText = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Generating...'; }
+
+      const prompt = `Create concise, exam-ready revision notes for Subject: "${subject}", Topic: "${topic || 'Provided Context'}".
+${context ? `Reference Material:\n${context}\n` : ''}
+Format cleanly with these 4 sections:
+1. KEY BULLET SUMMARY (4-6 crisp points)
+2. KEYWORDS & DEFINITIONS (3-5 terms)
+3. ASCII REVISION FLOWCHART (simple text arrows ->)
+4. COMMON EXAM TRAPS (2-3 mistakes students make)`;
 
       try {
-        const prompt = `Create concise, exam-ready revision notes for Subject: "${subj}", Topic: "${topic || 'Provided Context'}".${extraContext ? `\nReference material:\n${extraContext}` : ''}\n\nFormat strictly with these 4 clean plain-text sections:\n1. KEY BULLET SUMMARY\n2. KEYWORDS & DEFINITIONS\n3. ASCII REVISION FLOWCHART\n4. COMMON EXAM TRAPS & MISTAKES`;
-
-        const text = await callGeminiAPI({ prompt });
-        document.getElementById('note-content-input').value = text.trim();
+        const reply = await callGeminiAPI({ prompt });
+        const ta = document.getElementById('note-content-input');
+        if (ta) ta.value = reply;
         saveActiveNote();
-        showToast('AI revision notes generated!', 'success');
+        showToast('Structured revision notes generated!', 'success');
       } catch (err) {
-        // High-utility offline structured study template fallback
-        const tName = topic || 'Core Topic';
-        const fallback = [
-          `=== ${subj.toUpperCase()} : ${tName} ===`,
-          ``,
-          `1. KEY BULLET SUMMARY`,
-          `• Core Purpose: Understand the main principle behind ${tName} and how it connects to exam problems.`,
-          `• Key Steps / Rules: Break ${tName} into 3–4 sequential steps you can recall under exam time pressure.`,
-          extraContext ? `• Context Highlight: ${extraContext.slice(0, 180)}...` : `• Quick Check: Explain ${tName} out loud in 3 simple sentences without looking at the textbook.`,
-          ``,
-          `2. KEYWORDS & DEFINITIONS`,
-          `• Term 1 — [Add exact statutory/textbook definition here]`,
-          `• Term 2 — [Add formula, section number, or rule exception here]`,
-          `• Term 3 — [Add contrast vs. related concept]`,
-          ``,
-          `3. ASCII REVISION FLOWCHART`,
-          `[Identify Question Trigger in ${tName}]`,
-          `          |`,
-          `          v`,
-          `[Recall Rule / Formula / Section] ---> [Check Exceptions]`,
-          `          |`,
-          `          v`,
-          `[Apply Step-by-Step Working] ---------> [Verify Units / Final Answer]`,
-          ``,
-          `4. COMMON EXAM TRAPS & MISTAKES`,
-          `• Misreading exceptions or negative phrasing ("NOT applicable") in MCQs.`,
-          `• Skipping working notes or assumptions required for full step-marking.`,
-          `• Confusing ${tName} with adjacent chapters—review 2 past-year questions after reading.`
-        ].join('\n');
-
-        document.getElementById('note-content-input').value = fallback;
+        const template = `=== ${subject.toUpperCase()} — ${topic || 'REVISION NOTES'} ===\n\n1. KEY BULLET SUMMARY\n• Core idea 1:\n• Core idea 2:\n• Formula / Rule:\n\n2. KEYWORDS & DEFINITIONS\n• Term 1 — \n• Term 2 — \n\n3. ASCII REVISION FLOWCHART\n[Concept] --> [Condition / Rule] --> [Exam Application]\n\n4. COMMON EXAM TRAPS\n• Watch out for:\n• Double-check units/dates/sections.\n${context ? `\n--- SOURCE EXCERPT ---\n${context}` : ''}`;
+        const ta = document.getElementById('note-content-input');
+        if (ta) ta.value = template;
         saveActiveNote();
-        showToast('Structured revision template ready! Customize with your textbook specifics.', 'success');
+        showToast('Created structured offline note template (add a Gemini key or Local AI in AI Hub for AI-written notes).', 'info');
       } finally {
-        btn.disabled = false;
-        btn.textContent = oldText;
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
       }
     }
 
     // ===========================================================
-    // 10. "FEELING OVERWHELMED?" BRAIN-DUMP & VOICE DICTATION
+    // 10. "FEELING OVERWHELMED?" MODAL + VOICE DICTATION
     // ===========================================================
     let speechRecognition = null;
     let isListening = false;
@@ -3834,196 +3575,110 @@
     }
 
     function closeOverwhelmedModal() {
+      document.getElementById('overwhelmed-modal').classList.add('hidden');
       if (isListening && speechRecognition) {
         try { speechRecognition.stop(); } catch (e) {}
       }
-      document.getElementById('overwhelmed-modal').classList.add('hidden');
     }
 
     function toggleVoiceDump() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        showToast('Voice dictation is not supported in this browser. Type freely instead!', 'warn');
+        showToast('Voice dictation is not supported in this browser. You can type freely!', 'info');
         return;
       }
-      const micBtn = document.getElementById('voice-mic-btn');
       if (isListening && speechRecognition) {
         speechRecognition.stop();
-        isListening = false;
-        micBtn.classList.remove('bg-rose-100', 'text-rose-600');
         return;
       }
-
       speechRecognition = new SpeechRec();
-      speechRecognition.continuous = false;
+      speechRecognition.lang = 'en-US';
       speechRecognition.interimResults = false;
-      speechRecognition.lang = 'en-IN';
-
+      const micBtn = document.getElementById('voice-mic-btn');
       speechRecognition.onstart = () => {
         isListening = true;
-        micBtn.classList.add('bg-rose-100', 'text-rose-600');
-        showToast('Listening... speak your thoughts freely.');
+        if (micBtn) micBtn.classList.add('bg-rose-100', 'text-rose-600');
+        showToast('Listening... speak your thoughts.');
       };
-      speechRecognition.onresult = event => {
-        const transcript = event.results?.[0]?.[0]?.transcript || '';
-        const input = document.getElementById('thought-dump-input');
-        if (input && transcript) {
-          input.value = (input.value ? input.value + ' ' : '') + transcript;
-        }
-      };
-      speechRecognition.onerror = () => {
-        isListening = false;
-        micBtn.classList.remove('bg-rose-100', 'text-rose-600');
+      speechRecognition.onresult = (evt) => {
+        const transcript = evt.results?.[0]?.[0]?.transcript || '';
+        const ta = document.getElementById('thought-dump-input');
+        if (ta && transcript) ta.value = (ta.value ? ta.value + ' ' : '') + transcript;
       };
       speechRecognition.onend = () => {
         isListening = false;
-        micBtn.classList.remove('bg-rose-100', 'text-rose-600');
+        if (micBtn) micBtn.classList.remove('bg-rose-100', 'text-rose-600');
       };
       speechRecognition.start();
     }
 
-    function localSortThoughtDump(raw) {
-      const sentences = raw.split(/[.!?\n]+/).map(s => s.trim()).filter(Boolean);
-      const parked = [];
-      const blockers = [];
-
-      const studyWords = /(exam|chapter|syllabus|account|law|math|econ|physics|chem|bio|revise|revision|finish|pending|notes|paper|test|study|backlog|topic|unit|assignment)/i;
-      sentences.forEach(s => {
-        if (studyWords.test(s)) blockers.push(s);
-        else parked.push(s);
-      });
-
-      if (parked.length === 0) parked.push('Exam pressure & racing thoughts (safely parked for later)');
-      if (blockers.length === 0) blockers.push('Restarting study momentum with one tiny win');
-
-      const starterTopic = blockers[0].length > 55 ? blockers[0].slice(0, 55) + '...' : blockers[0];
-      return {
-        acknowledgment: 'Take one slow breath. Your brain is trying to solve the entire exam in a single minute—you only need the next 10 minutes right now.',
-        parkedClutter: parked.slice(0, 3),
-        actionableBlockers: blockers.slice(0, 3),
-        starterSubject: 'Calm Restart',
-        starterTask: `10-min micro-step: Open notes & review 1 page of "${starterTopic}"`
-      };
-    }
-
     async function processThoughtDump() {
-      const inputEl = document.getElementById('thought-dump-input');
-      const raw = (inputEl?.value || '').trim();
-      if (!raw) {
-        showToast('Write or speak at least a sentence to sort your thoughts.', 'warn');
-        return;
-      }
+      const ta = document.getElementById('thought-dump-input');
+      const raw = (ta?.value || '').trim();
+      if (!raw) { showToast('Write or speak what is on your mind first.', 'warn'); return; }
 
       const btn = document.getElementById('sort-thoughts-btn');
-      const oldText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Sorting calmly...';
+      const oldText = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sorting calmly...'; }
 
-      let result;
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          reassurance: { type: 'STRING' },
+          parkedClutter: { type: 'ARRAY', items: { type: 'STRING' } },
+          actionableBlocker: { type: 'STRING' },
+          starterTask: { type: 'STRING' }
+        },
+        required: ['reassurance', 'parkedClutter', 'actionableBlocker', 'starterTask']
+      };
+
+      let result = null;
       try {
-        const schema = {
-          type: 'OBJECT',
-          properties: {
-            acknowledgment: { type: 'STRING' },
-            parkedClutter: { type: 'ARRAY', items: { type: 'STRING' } },
-            actionableBlockers: { type: 'ARRAY', items: { type: 'STRING' } },
-            starterSubject: { type: 'STRING' },
-            starterTask: { type: 'STRING' }
-          },
-          required: ['acknowledgment', 'parkedClutter', 'actionableBlockers', 'starterSubject', 'starterTask']
-        };
-
         result = await callGeminiAPI({
-          systemInstruction: 'You are a calm, practical academic study companion. Separate emotional clutter/worries (parkedClutter) from concrete academic blockers (actionableBlockers). Offer a brief, grounding acknowledgment (non-medical) and one tiny 10-minute starter task.',
-          prompt: `Student brain-dump:\n"${raw}"`,
+          systemInstruction: 'You are a calm, practical study coach. Separate emotional worries from academic blockers and give ONE tiny, concrete 10-minute starter task.',
+          prompt: `Student brain-dump: "${raw}"`,
           responseSchema: schema
         });
       } catch (err) {
-        result = localSortThoughtDump(raw);
+        result = {
+          reassurance: 'You do not have to finish everything today — just shrink the mountain to one 10-minute step.',
+          parkedClutter: ['Fear of forgetting or falling behind (parked safely for now)'],
+          actionableBlocker: raw.slice(0, 110),
+          starterTask: 'Open one chapter, read just the headings + 1st page for 10 minutes.'
+        };
       } finally {
-        btn.disabled = false;
-        btn.textContent = oldText;
+        if (btn) { btn.disabled = false; btn.textContent = oldText; }
       }
 
-      // Normalize AI response safely (protects against tiny local models returning strings instead of arrays)
-      const toSafeArray = (val, fallback) => Array.isArray(val)
-        ? val.map(v => String(v || '').trim()).filter(Boolean)
-        : (typeof val === 'string' && val.trim() ? [val.trim()] : fallback);
-
-      result = {
-        acknowledgment: String(result?.acknowledgment || 'Take one slow breath. One tiny step is enough right now.').trim(),
-        parkedClutter: toSafeArray(result?.parkedClutter, ['Exam pressure & racing thoughts (parked safely)']),
-        actionableBlockers: toSafeArray(result?.actionableBlockers, ['Restarting study momentum with one tiny win']),
-        starterSubject: String(result?.starterSubject || 'Calm Restart').trim(),
-        starterTask: String(result?.starterTask || '10-min light review of your first topic').trim()
-      };
-
-      // Save privately to localStorage
-      state.thoughts.unshift({
-        id: uid(),
-        date: getTodayStr(),
-        raw,
-        ...result
-      });
+      lastThoughtStarter = result.starterTask || 'Do 10 minutes of light revision on your easiest topic.';
+      state.thoughts.unshift({ id: uid(), date: getTodayStr(), raw, starterTask: lastThoughtStarter });
+      if (state.thoughts.length > 30) state.thoughts = state.thoughts.slice(0, 30);
       saveState();
-      inputEl.value = '';
-      renderPastThoughts();
 
-      // Display sorted output
-      const box = document.getElementById('thought-result-box');
-      if (box) {
-        box.classList.remove('hidden');
-        lastThoughtStarter = {
-          subject: result.starterSubject || 'Calm Restart',
-          topic: result.starterTask || '10-min light review'
-        };
-
-        box.innerHTML = `
-          <p class="text-sm font-medium text-teal-900 leading-relaxed">${escapeHtml(result.acknowledgment)}</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-            <div class="p-3 rounded-xl bg-white/80 border border-teal-100">
-              <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">☁️ Parked Safely</h5>
-              <ul class="text-xs text-slate-600 space-y-1 list-disc list-inside">
-                ${(result.parkedClutter || []).map(c => `<li>${escapeHtml(c)}</li>`).join('')}
-              </ul>
-            </div>
-            <div class="p-3 rounded-xl bg-white/80 border border-teal-100">
-              <h5 class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-1.5">🎯 Academic Blockers</h5>
-              <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
-                ${(result.actionableBlockers || []).map(b => `<li>${escapeHtml(b)}</li>`).join('')}
-              </ul>
-            </div>
+      const resBox = document.getElementById('thought-result-box');
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        resBox.innerHTML = `
+          <p class="text-xs sm:text-sm font-semibold text-teal-900">${escapeHtml(result.reassurance || '')}</p>
+          <div class="text-xs text-slate-600 space-y-1">
+            <div><strong>Parked Safely:</strong> ${escapeHtml((result.parkedClutter || []).join('; '))}</div>
+            <div><strong>Main Blocker:</strong> ${escapeHtml(result.actionableBlocker || '')}</div>
           </div>
-          <div class="p-3.5 rounded-xl bg-white border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Your Tiny 10-Min Next Step</span>
-              <p class="text-sm font-semibold text-slate-900 mt-0.5">${escapeHtml(result.starterTask)}</p>
-            </div>
-            <button onclick="addLastStarterTaskToToday()"
-              class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shrink-0">
-              + Add to Today
-            </button>
+          <div class="p-3 rounded-xl bg-white border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs font-semibold text-slate-800">🌱 10-Min Starter: ${escapeHtml(lastThoughtStarter)}</div>
+            <button onclick="addLastStarterTaskToToday()" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shrink-0">+ Add to Today</button>
           </div>
         `;
       }
-      if (activeView === 'calendar') renderCalendar();
+      if (ta) ta.value = '';
+      renderPastThoughts();
     }
 
     function addLastStarterTaskToToday() {
       if (!lastThoughtStarter) return;
-      addStarterTaskToToday(lastThoughtStarter.subject, lastThoughtStarter.topic);
-    }
-
-    function addStarterTaskToToday(subject, topic) {
       state.tasks.unshift({
-        id: uid(),
-        date: getTodayStr(),
-        subject: subject || 'Calm Restart',
-        topic: topic || '10-min starter review',
-        type: 'starter',
-        minutes: 10,
-        priority: 'normal',
-        completed: false
+        id: uid(), date: getTodayStr(), subject: 'Calm Starter',
+        topic: lastThoughtStarter, type: 'starter', minutes: 10, priority: 'high', completed: false
       });
       saveState();
       closeOverwhelmedModal();
@@ -4032,61 +3687,44 @@
     }
 
     function renderPastThoughts() {
-      const list = document.getElementById('past-thoughts-list');
-      if (!list) return;
-      if (state.thoughts.length === 0) {
-        list.innerHTML = `<p class="text-xs text-slate-400">Your private thought history will appear here.</p>`;
+      const el = document.getElementById('past-thoughts-list');
+      if (!el) return;
+      if (!state.thoughts.length) {
+        el.innerHTML = '<p class="text-xs text-slate-400">No dumps saved yet.</p>';
         return;
       }
-      list.innerHTML = state.thoughts.slice(0, 6).map(th => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 flex items-start justify-between gap-2">
-          <div class="min-w-0">
-            <span class="text-[10px] font-semibold text-slate-400">${escapeHtml(th.date)}</span>
-            <p class="text-xs text-slate-700 line-clamp-2 mt-0.5">${escapeHtml(th.raw)}</p>
-          </div>
-          <button onclick="deleteThought('${th.id}')" class="text-slate-400 hover:text-rose-600 text-sm px-1 shrink-0" title="Delete">×</button>
+      el.innerHTML = state.thoughts.slice(0, 5).map(th => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 text-xs space-y-1">
+          <div class="text-[10px] text-slate-400">${escapeHtml(th.date)}</div>
+          <p class="text-slate-700 line-clamp-2">"${escapeHtml(th.raw)}"</p>
         </div>
       `).join('');
     }
 
-    function deleteThought(thoughtId) {
-      state.thoughts = state.thoughts.filter(t => t.id !== thoughtId);
-      saveState();
-      renderPastThoughts();
-      if (activeView === 'calendar') renderCalendar();
-    }
-
     // ===========================================================
-    // 11. BACKUP EXPORT, IMPORT & SAFE RESET MODAL
+    // 11. JSON BACKUP / IMPORT / RESET
     // ===========================================================
     function exportDataJSON() {
-      try {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `studyflow-backup-${getTodayStr()}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('Backup JSON exported!', 'success');
-      } catch (err) {
-        showToast('Could not export backup.', 'error');
-      }
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `studyflow-backup-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported (personal API key excluded for safety)!', 'success');
     }
 
     function importDataJSON(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = e => {
+      reader.onload = (e) => {
         try {
           const parsed = JSON.parse(String(e.target.result || '{}'));
           const def = defaultState();
           state = {
-            ...def,
-            ...parsed,
+            ...def, ...parsed,
             settings: { ...def.settings, ...(parsed.settings || {}) },
             parsedPlan: parsed.parsedPlan || { subjects: [] },
             tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
@@ -4100,27 +3738,18 @@
           applyThemeUI();
           applyCalmModeUI();
           switchView(activeView);
-          showToast('Backup restored successfully!', 'success');
+          showToast('Backup imported successfully!', 'success');
         } catch (err) {
-          showToast('Invalid StudyFlow JSON file.', 'error');
+          showToast('Invalid JSON backup file.', 'error');
         }
       };
       reader.readAsText(file);
       event.target.value = '';
     }
 
-    function openResetModal() {
-      document.getElementById('reset-modal').classList.remove('hidden');
-    }
-
-    function closeResetModal() {
-      document.getElementById('reset-modal').classList.add('hidden');
-    }
-
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
     function confirmResetAll() {
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
       state = defaultState();
       activeNoteId = null;
       saveState();
@@ -4128,14 +3757,13 @@
       applyThemeUI();
       applyCalmModeUI();
       switchView('today');
-      showToast('Study data reset (any personal API key in AI Hub was kept safe).');
+      showToast('All StudyFlow data reset.');
     }
 
     // ===========================================================
     // 12. INITIALIZATION
     // ===========================================================
     window.addEventListener('resize', resizeConfettiCanvas);
-
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDayDrawer();
@@ -4146,13 +3774,12 @@
 
     window.onload = function () {
       loadState();
-      resizeConfettiCanvas();
       applyThemeUI();
       applyCalmModeUI();
+      resizeConfettiCanvas();
       detectDeviceRAMHint();
       initMobilePWAHelpers();
       updatePersonalKeyUI();
-      refreshActiveAIEngineBanner();
       updateTimerUI();
       switchView('today');
     };
